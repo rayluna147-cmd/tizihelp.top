@@ -195,7 +195,18 @@ async function main() {
   }
 
   const host = (process.env.INDEXNOW_HOST || DEFAULT_HOST).trim();
-  const envKey = (process.env.INDEXNOW_KEY || '').trim();
+  let envKey = (process.env.INDEXNOW_KEY || '').trim();
+  if (!envKey) {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    if (fs.existsSync(publicDir)) {
+      const keyFile = fs
+        .readdirSync(publicDir)
+        .find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
+      if (keyFile) {
+        envKey = fs.readFileSync(path.join(publicDir, keyFile), 'utf8').trim();
+      }
+    }
+  }
 
   if (!envKey && !options.dryRun) {
     console.error(
