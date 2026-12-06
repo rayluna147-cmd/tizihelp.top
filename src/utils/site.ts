@@ -109,8 +109,6 @@ export const FOOTER_ABOUT_LINKS = [
   { label: '关于本站', href: '/about/' },
   { label: '编辑原则', href: '/about/editorial-policy/' },
   { label: '评测方法', href: '/about/testing-methodology/' },
-  { label: '商业推广披露', href: '/about/affiliate-disclosure/' },
-  { label: '联系我们', href: '/about/contact/' },
   { label: '常见问题 FAQ', href: '/faq/' },
   { label: 'RSS 订阅', href: '/rss.xml' },
   { label: '网站地图', href: '/sitemap-index.xml' },

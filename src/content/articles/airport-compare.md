@@ -43,7 +43,7 @@ sources:
     note: "收录光年梯、极连云、快狸、速界、边缘节点、可信云完整打折前价目、优惠码与官方入口。"
   - label: "TiziHelp 商业推广与返佣披露说明"
     type: "官方资料"
-    url: "/about/affiliate-disclosure/"
+    url: "/about/editorial-policy/"
     note: "说明文中推广链接性质，确保横向计算严格基于公开客观价目。"
 relatedUrls:
   - title: "2026 机场排行榜完整榜单与排名逻辑"
