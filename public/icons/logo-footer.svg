@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" fill="none" role="img" aria-label="TiziHelp 梯子帮助 页脚标志">
+  <rect x="2" y="4" width="48" height="48" rx="1.5" fill="#F4F5F5"/>
+  <rect x="7" y="9" width="38" height="38" stroke="#777D80" stroke-width="1"/>
+  <rect x="12" y="15" width="28" height="4.5" fill="#181A1B"/>
+  <rect x="23.75" y="19.5" width="4.5" height="21.5" fill="#181A1B"/>
+  <rect x="12" y="25.5" width="7" height="3" fill="#777D80"/>
+  <rect x="12" y="32.5" width="7" height="3" fill="#D9DDDF"/>
+  <rect x="33" y="34" width="7" height="7" fill="#181A1B"/>
+  <text x="64" y="28" fill="#F4F5F5" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="0.08em">梯子帮助</text>
+  <text x="64" y="45" fill="#D9DDDF" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="500" letter-spacing="0.18em">TIZIHELP.TOP // NETWORK MANUAL</text>
+</svg>

@@ -1,0 +1,246 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/schema';
+import { SITE } from '@utils/site';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '全站检索', url: '/search/' },
+];
+
+const hotKeywords = [
+  '2026机场推荐',
+  '2026梯子推荐',
+  'Clash Verge',
+  'Shadowrocket',
+  '订阅失败',
+  '节点超时',
+  'DNS',
+  'TUN 模式',
+  'IPLC',
+  '原生IP',
+  'V2RayN',
+];
+---
+
+<BaseLayout
+  title={`全站帮助检索｜${SITE.brandZh} ${SITE.brandEn}`}
+  description="在 TiziHelp 梯子帮助中心检索客户端教程、订阅配置、网络故障排查、机场品牌档案与线路协议百科。"
+  canonicalPath="/search/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">全站检索</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">MANUAL INDEX SEARCH</p>
+      <h1 class="type-h1" style="margin-bottom:1.25rem;">全站帮助检索</h1>
+
+      <form class="search-page-form" id="search-page-form" role="search">
+        <input
+          type="search"
+          id="site-search-input"
+          name="q"
+          placeholder="输入软件名称、报错关键词、协议、线路或品牌..."
+          autocomplete="off"
+          aria-label="全站搜索关键词"
+        />
+        <button type="submit" class="btn">执行检索</button>
+      </form>
+
+      <div class="search-filters" role="group" aria-label="按内容类型筛选">
+        {['全部', '教程', '故障解决', '品牌档案', '技术百科', '选型指南'].map((type, idx) => (
+          <button
+            type="button"
+            class={`filter-chip ${idx === 0 ? 'is-active' : ''}`}
+            data-type-filter={type}
+          >
+            {type}
+          </button>
+        ))}
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.9rem;align-items:center;">
+        <span class="type-meta">常用词：</span>
+        {hotKeywords.map((kw) => (
+          <button type="button" class="hot-kw-btn" data-hot-kw={kw}>{kw}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <div class="search-status" id="search-status">正在加载全站索引...</div>
+      <ul class="manual-list" id="search-results"></ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-page-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 780px;
+    border: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .search-page-form input {
+    border: none;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    background: transparent;
+    color: var(--ink-primary);
+  }
+
+  .search-page-form input:focus {
+    outline: none;
+  }
+
+  .search-page-form .btn {
+    border: none;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+  }
+
+  .search-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+
+  .filter-chip {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+    font-family: var(--font-sans);
+    border: 1px solid var(--border-primary);
+    background-color: var(--bg-primary);
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .filter-chip.is-active,
+  .filter-chip:hover {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--ink-inverse);
+  }
+
+  .hot-kw-btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.78rem;
+    border: 1px solid var(--border-primary);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .hot-kw-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .search-status {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('site-search-input');
+    const form = document.getElementById('search-page-form');
+    const statusEl = document.getElementById('search-status');
+    const listEl = document.getElementById('search-results');
+    const filterBtns = Array.from(document.querySelectorAll('[data-type-filter]'));
+    const hotBtns = Array.from(document.querySelectorAll('[data-hot-kw]'));
+
+    let activeType = '全部';
+    let items = [];
+
+    const render = () => {
+      const q = (input?.value || '').trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const typeOk = activeType === '全部' || item.type === activeType;
+        if (!typeOk) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.description} ${(item.keywords || []).join(' ')} ${item.category} ${item.code}`.toLowerCase();
+        return q.split(/\s+/).every((part) => hay.includes(part));
+      });
+
+      statusEl.textContent = q
+        ? `关键词「${input.value.trim()}」匹配到 ${filtered.length} 条结果（分类：${activeType}）`
+        : `显示全站索引 ${filtered.length} 条文档与品牌档案（分类：${activeType}）`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<li class="manual-row" style="grid-template-columns:1fr;"><p class="type-caption" style="margin:0;">未找到完全匹配的内容，建议缩短关键词或切换分类为“全部”。</p></li>';
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (m) => `
+          <li class="manual-row">
+            <span class="manual-code">${m.code}</span>
+            <div>
+              <a href="${m.url}" style="font-weight:700;font-size:1.02rem;display:inline-block;">${m.title}</a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">${m.description}</p>
+            </div>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+              <span class="tag">${m.type}</span>
+              <a href="${m.url}" class="btn btn--outline btn--sm">查看 →</a>
+            </div>
+          </li>`
+        )
+        .join('');
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeType = btn.getAttribute('data-type-filter') || '全部';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    hotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        input.value = btn.getAttribute('data-hot-kw') || '';
+        render();
+      });
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = new URL(window.location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      window.history.replaceState({}, '', url.toString());
+      render();
+    });
+
+    input?.addEventListener('input', render);
+
+    fetch('/search-index.json')
+      .then((r) => r.json())
+      .then((data) => {
+        items = data;
+        const params = new URLSearchParams(window.location.search);
+        const initQ = params.get('q');
+        if (initQ && input) input.value = initQ;
+        render();
+      })
+      .catch(() => {
+        statusEl.textContent = '索引加载失败，请刷新页面重试。';
+      });
+  })();
+</script>

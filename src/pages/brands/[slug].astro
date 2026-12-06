@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { ALL_BRANDS } from '@data/brands/index';
+import type { BrandRecord } from '@data/brands/schema';
+import { buildBreadcrumbSchema } from '@utils/schema';
+
+export function getStaticPaths() {
+  return ALL_BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const statusText: Record<string, string> = {
+  verified: '已完成核验',
+  partially_verified: '资料已登记',
+  pending_verification: '待核实（未入榜）',
+};
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '机场品牌数据库', url: '/brands/' },
+  { name: `${brand.brandName}（第 ${brand.rank} 名）`, url: `/brands/${brand.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName}套餐价格、优惠码 ${brand.couponCode} 与品牌档案｜TiziHelp`}
+  description={brand.description}
+  canonicalPath={`/brands/${brand.slug}/`}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/brands/">机场品牌数据库</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">{brand.brandName}</span>
+      </nav>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+        <span class="tag tag--solid">2026 推荐榜 NO.0{brand.rank}</span>
+        <span class="tag">{brand.brandId}</span>
+        <span class="tag">优惠码：{brand.couponCode}</span>
+        <span class="tag">{statusText[brand.verificationStatus]}</span>
+        <span class="tag">更新日期：{brand.lastUpdated}</span>
+      </div>
+
+      <h1 class="type-h1">{brand.brandName}：套餐价格、优惠码与排名说明</h1>
+      <p class="type-caption" style="margin:0.8rem 0 0;max-width:72ch;">{brand.description}</p>
+      <p class="type-caption" style="margin:0.55rem 0 0;max-width:72ch;">
+        <strong>排名理由：</strong>{brand.rankingReason}
+      </p>
+
+      <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+        {brand.affiliateUrl && (
+          <a
+            href={brand.affiliateUrl}
+            class="btn"
+            rel={brand.isSponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+            target="_blank"
+          >
+            前往 {brand.brandName} 官网（优惠码 {brand.couponCode}）→
+          </a>
+        )}
+        <a href={brand.reviewUrl} class="btn btn--outline btn--sm">阅读 {brand.brandName} 5000字深度测评 →</a>
+        <a href="/about/affiliate-disclosure/" class="btn btn--outline btn--sm">商业推广披露</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:grid;gap:2.5rem;">
+      <div>
+        <h2 class="type-h2" style="margin-bottom:1rem;">核心参数总览</h2>
+        <div class="table-wrap">
+          <table class="tech-table">
+            <tbody>
+              <tr><th>推荐排名</th><td><strong>第 {brand.rank} 名</strong></td><th>专属优惠码</th><td><code>{brand.couponCode}</code></td></tr>
+              <tr><th>主推套餐</th><td colspan="3"><strong>{brand.featuredPlan}</strong></td></tr>
+              <tr><th>月付起步（折前）</th><td>{brand.monthlyPrice}</td><th>年付参考（折前）</th><td>{brand.annualPrice}</td></tr>
+              <tr><th>流量区间</th><td>{brand.traffic}</td><th>计费周期</th><td>{brand.trafficCycle}</td></tr>
+              <tr><th>线路类型</th><td>{brand.routes.join('、')}</td><th>支持协议</th><td>{brand.protocols.join('、')}</td></tr>
+              <tr><th>节点地区</th><td>{brand.nodeRegions.join('、')}</td><th>支持平台</th><td>{brand.platforms.join(' / ')}</td></tr>
+              <tr><th>流媒体说明</th><td colspan="3">{brand.streamingSupport}</td></tr>
+              <tr><th>AI 工具兼容</th><td colspan="3">{brand.aiCompatibility}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="type-h2" style="margin-bottom:1rem;">完整套餐价目（打折前标价）</h2>
+        <div class="table-wrap">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>月付（折前）</th>
+                <th>年付 / 一次性（折前）</th>
+                <th>流量配额</th>
+                <th>计费周期</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{p.monthlyPriceCny !== null ? `¥${p.monthlyPriceCny}/月` : '—'}</td>
+                  <td>{p.annualPriceCny !== null ? `¥${p.annualPriceCny}` : '—'}</td>
+                  <td>{p.trafficGb !== null ? `${p.trafficGb} GB` : '以官网实时页为准'}</td>
+                  <td>{p.trafficCycle}</td>
+                  <td>{p.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="type-h2" style="margin-bottom:1rem;">资料来源与更新记录</h2>
+        <ul class="manual-list">
+          {brand.sourceRecords.map((src) => (
+            <li class="manual-row" style="grid-template-columns:110px minmax(0,1fr) auto;">
+              <span class="tag">{src.type}</span>
+              <div>
+                <strong>{src.label}</strong>
+                <p class="type-caption" style="margin:0.2rem 0 0;">{src.note}</p>
+              </div>
+              <span class="type-meta">{src.date}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

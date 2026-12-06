@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '关于本站', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于 TiziHelp 梯子帮助中心：站点定位与内容使命｜TiziHelp"
+  description="了解 TiziHelp（tizihelp.top）的网站定位、帮助中心使命、独立数据来源政策与内容持续维护机制。"
+  canonicalPath="/about/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">关于本站</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">ABOUT TIZIHELP // TRUST &amp; TRANSPARENCY</p>
+      <h1 class="type-h1">关于 TiziHelp｜梯子帮助中心</h1>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container prose">
+      <h2>网站定位</h2>
+      <p>
+        <strong>TiziHelp（梯子帮助，正式域名 <code>https://tizihelp.top</code>）</strong>是一座面向中文用户的网络服务帮助中心与机场使用知识平台。我们既不是单纯的商业推广页，也不是照搬第三方数据的传统榜单，而是围绕用户真实问题构建的操作手册与知识库。
+      </p>
+      <h2>我们解决的四类核心问题</h2>
+      <ul>
+        <li><strong>机场与梯子选型</strong>：用清晰的线路架构、落地 IP 与套餐计费模型帮助用户做出理性判断。</li>
+        <li><strong>多平台客户端百科</strong>：覆盖 Windows、Mac、Android、iOS、Linux 主流软件的内核演进与配置要点。</li>
+        <li><strong>分步订阅配置教程</strong>：按“准备 → 导入 → 验证 → 排错”结构提供可执行的图文操作指南。</li>
+        <li><strong>网络故障诊断</strong>：针对订阅失败、节点超时、DNS 污染、FakeIP 冲突与 TUN 模式提供逐项排查手册。</li>
+      </ul>
+      <h2>透明度文档目录</h2>
+      <ul>
+        <li><a href="/about/editorial-policy/">编辑原则与内容更新机制</a></li>
+        <li><a href="/about/testing-methodology/">评测方法与数据核验标准</a></li>
+        <li><a href="/about/affiliate-disclosure/">商业推广披露声明</a></li>
+        <li><a href="/about/contact/">联系我们与内容纠错渠道</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

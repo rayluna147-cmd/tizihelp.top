@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandFilterTable from '@components/BrandFilterTable.astro';
+import { ALL_BRANDS } from '@data/brands/index';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '机场品牌数据库', url: '/brands/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: 'TiziHelp 机场品牌数据库',
+    description: '无限扩展的机场品牌独立档案库，集中记录套餐价格、流量规则、线路架构、协议支持与核验状态。',
+    url: '/brands/',
+    items: ALL_BRANDS.map((b) => ({ name: b.brandName, url: `/brands/${b.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout
+  title="梯子品牌数据库：套餐价格、线路类型与核验档案｜TiziHelp"
+  description="TiziHelp 梯子品牌数据库，集中管理梯子品牌档案、套餐价格、月流量、线路类型、协议支持与客户端兼容资料，商业推广与客观评测严格分离。"
+  canonicalPath="/brands/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">梯子品牌数据库</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">BRAND REGISTRY // EXTENSIBLE DATABASE</p>
+      <h1 class="type-h1">梯子品牌档案数据库</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:72ch;">
+        所有品牌档案均以独立 JSON 数据文件保存在 <code>src/data/brands/records/</code> 中，支持无限新增。当前已收录 2026 推荐榜 6 家品牌（1. 光年梯、2. 极连云、3. 快狸、4. 速界、5. 边缘节点、6. 可信云），含完整折前套餐价目、优惠码与深度测评入口。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <BrandFilterTable />
+    </div>
+  </section>
+</BaseLayout>

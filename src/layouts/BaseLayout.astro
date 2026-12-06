@@ -1,0 +1,72 @@
+---
+import '@styles/tokens.css';
+import '@styles/global.css';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { SITE, absoluteUrl } from '@utils/site';
+import { buildOrganizationSchema, buildWebSiteSchema } from '@utils/schema';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title = SITE.titleDefault,
+  description = SITE.descriptionDefault,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const allSchemas = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  ...schemas,
+];
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="TiziHelp 梯子帮助中心 RSS" href="/rss.xml" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:site_name" content={`${SITE.brandZh}｜${SITE.brandEn}`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <meta name="theme-color" content="#F4F5F5" />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至正文内容</a>
+    <Header currentPath={canonicalPath} />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

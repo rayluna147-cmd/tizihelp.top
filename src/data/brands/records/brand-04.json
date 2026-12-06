@@ -1,0 +1,100 @@
+{
+  "brandId": "TH-BRAND-04",
+  "rank": 4,
+  "brandName": "速界",
+  "slug": "sujie",
+  "aliases": ["速界机场", "SpeedWorld"],
+  "couponCode": "sujie888",
+  "featuredPlan": "极速版 25元/月（130G） / 基础15元50G",
+  "rankingReason": "月付阶梯规整排第四：15元/50G 起步，极速版 25元/130G、超速版 50元/260G 流量档位切分细腻，适合不喜欢被年付绑定、按月按需升级套餐的用户，优惠码 sujie888。",
+  "reviewUrl": "/reviews/sujie/",
+  "description": "速界位列 TiziHelp 2026 推荐榜第 4 位，提供从基础 15元/50G、极速版 25元/130G 到跃迁版 200元/1T 的 5 档清晰月付套餐，优惠码 sujie888。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "monthlyPriceCny": 15,
+      "annualPriceCny": null,
+      "trafficGb": 50,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 15元/月 50G，轻度浏览与首月试错档"
+    },
+    {
+      "name": "极速版",
+      "monthlyPriceCny": 25,
+      "annualPriceCny": null,
+      "trafficGb": 130,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 25元/月 130G，比普通 100G 档多出 30G 冗余"
+    },
+    {
+      "name": "超速版",
+      "monthlyPriceCny": 50,
+      "annualPriceCny": null,
+      "trafficGb": 260,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 50元/月 260G，适合中高强度办公与影音"
+    },
+    {
+      "name": "光速版",
+      "monthlyPriceCny": 99,
+      "annualPriceCny": null,
+      "trafficGb": 550,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 99元/月 550G，大流量多设备档位"
+    },
+    {
+      "name": "跃迁版",
+      "monthlyPriceCny": 200,
+      "annualPriceCny": null,
+      "trafficGb": 1024,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 200元/月 1T，重度团队或全天候影音档"
+    }
+  ],
+  "monthlyPrice": "15元/月起（基础50G）",
+  "annualPrice": "以官网周期折扣为准",
+  "traffic": "50G/月 ～ 1T/月",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP中转", "优化线路"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": "以官网实时节点解锁状态为准",
+  "aiCompatibility": "支持常规 AI 工具访问与规则分流",
+  "performance": {
+    "stabilityNote": "月付档位颗粒度清晰，便于根据每月实际流量灵活升降档",
+    "peakHourNote": "建议先以 15元基础档或 25元极速版测试本地网络兼容性",
+    "lastTestDate": "2026-12-06（资料登记）"
+  },
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "officialWebsite": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "isSponsored": true,
+  "editorialRankEligible": true,
+  "sourceRecords": [
+    {
+      "label": "站长提供速界官方推广链接、优惠码 sujie888 与 5 档月付价目",
+      "type": "用户提供资料",
+      "date": "2026-12-06",
+      "note": "含基础15元/50G、极速版25元/130G、超速版50元/260G、光速版99元/550G、跃迁版200元/1T。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-06",
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "summary": "录入速界完整套餐、优惠码 sujie888 与推广链接，排定为 TiziHelp 推荐榜第 4 位。"
+    }
+  ]
+}

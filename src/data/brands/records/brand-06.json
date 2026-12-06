@@ -1,0 +1,100 @@
+{
+  "brandId": "TH-BRAND-06",
+  "rank": 6,
+  "brandName": "可信云",
+  "slug": "kexinyun",
+  "aliases": ["可信云机场", "Kosing"],
+  "couponCode": "kxy80",
+  "featuredPlan": "基础版 25元/月（150G） / 月付小包15元60G",
+  "rankingReason": "大流量单价优势明显但缺低价年付排第六：同为 15元给到 60G、25元给到 150G、200元高达 1.2T，月付单 GB 流量很实惠，但相比前两名缺少 89/96 元级限时年付小包，综合大众首选度排第六，优惠码 kxy80。",
+  "reviewUrl": "/reviews/kexinyun/",
+  "description": "可信云位列 TiziHelp 2026 推荐榜第 6 位，主打慷慨的月付流量配额（15元/60G、25元/150G、50元/300G、100元/600G、200元/1.2T），适合看重高流量配额的月付用户，优惠码 kxy80。",
+  "plans": [
+    {
+      "name": "月付小包",
+      "monthlyPriceCny": 15,
+      "annualPriceCny": null,
+      "trafficGb": 60,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 15元/月 60G，同 15元档比常见 50G 多出 10G"
+    },
+    {
+      "name": "基础版",
+      "monthlyPriceCny": 25,
+      "annualPriceCny": null,
+      "trafficGb": 150,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 25元/月 150G，同价位流量给量充足"
+    },
+    {
+      "name": "标准版",
+      "monthlyPriceCny": 50,
+      "annualPriceCny": null,
+      "trafficGb": 300,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 50元/月 300G，适合主力高清视频与远程办公"
+    },
+    {
+      "name": "专业版",
+      "monthlyPriceCny": 100,
+      "annualPriceCny": null,
+      "trafficGb": 600,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 100元/月 600G，大流量用户性价比之选"
+    },
+    {
+      "name": "旗舰版",
+      "monthlyPriceCny": 200,
+      "annualPriceCny": null,
+      "trafficGb": 1228,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 200元/月 1.2T 流量，适合重度流量消耗场景"
+    }
+  ],
+  "monthlyPrice": "15元/月起（小包60G）",
+  "annualPrice": "以官网周期折扣为准",
+  "traffic": "60G/月 ～ 1.2T/月",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP中转", "优化线路"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": "以官网实时节点状态为准",
+  "aiCompatibility": "支持主流 AI 应用分流接入",
+  "performance": {
+    "stabilityNote": "月付各档流量配额宽裕，25元150G 与 50元300G 适合高流量月付用户",
+    "peakHourNote": "建议先用 15元月付小包配合优惠码 kxy80 验证本地宽带表现",
+    "lastTestDate": "2026-12-06（资料登记）"
+  },
+  "affiliateUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "officialWebsite": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "isSponsored": true,
+  "editorialRankEligible": true,
+  "sourceRecords": [
+    {
+      "label": "站长提供可信云官方推广链接、优惠码 kxy80 与 5 档月付价目",
+      "type": "用户提供资料",
+      "date": "2026-12-06",
+      "note": "含月付小包15元/60G、基础版25元/150G、标准版50元/300G、专业版100元/600G、旗舰版200元/1.2T。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-06",
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "summary": "录入可信云完整套餐、优惠码 kxy80 与推广链接，排定为 TiziHelp 推荐榜第 6 位。"
+    }
+  ]
+}

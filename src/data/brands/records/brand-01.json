@@ -1,0 +1,100 @@
+{
+  "brandId": "TH-BRAND-01",
+  "rank": 1,
+  "brandName": "光年梯",
+  "slug": "guangnianti",
+  "aliases": ["光年梯机场", "GNT"],
+  "couponCode": "GNT80",
+  "featuredPlan": "限时年付小包：89元/年（每月50G）",
+  "rankingReason": "综合入门门槛与主力性价比排第一：首推 89元/年（每月50G，折合7.4元/月）年付小包对轻度用户极友好，基础月付 18元/120G 单价在同档位极具优势，叠加优惠码 GNT80 后试错成本更低。",
+  "reviewUrl": "/reviews/guangnianti/",
+  "description": "光年梯位列 TiziHelp 2026 推荐榜第 1 位，主打高性价比入门月付（18元/月 120G）与限时年付小包（89元/年、每月50G），适合追求低门槛起步、日常办公、查资料及进阶大流量需求的用户。",
+  "plans": [
+    {
+      "name": "限时年付小包（首推）",
+      "monthlyPriceCny": null,
+      "annualPriceCny": 89,
+      "trafficGb": 50,
+      "trafficCycle": "年付，每月重置 50G",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 89元/年，每月 50G，折合约 7.4元/月，轻度办公与备用首选，可使用优惠码 GNT80"
+    },
+    {
+      "name": "基础套餐",
+      "monthlyPriceCny": 18,
+      "annualPriceCny": null,
+      "trafficGb": 120,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 18元/月 120G，同价位流量给得足，适合主力日常月付试错"
+    },
+    {
+      "name": "晋级版",
+      "monthlyPriceCny": 34,
+      "annualPriceCny": null,
+      "trafficGb": 220,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 34元/月 220G，适合高频开发、AI 工具与日常视频用户"
+    },
+    {
+      "name": "专业版",
+      "monthlyPriceCny": 68,
+      "annualPriceCny": null,
+      "trafficGb": 450,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 68元/月 450G，适合多设备共享或重度流媒体用户"
+    },
+    {
+      "name": "至尊版",
+      "monthlyPriceCny": 130,
+      "annualPriceCny": null,
+      "trafficGb": null,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 130元/月大流量高配档，具体月流量配额以官网实时套餐页为准"
+    }
+  ],
+  "monthlyPrice": "18元/月起（基础120G）",
+  "annualPrice": "89元/年（限时年付每月50G）",
+  "traffic": "50G/月 ～ 大流量至尊档",
+  "trafficCycle": "按月重置（年付小包每月重置50G）",
+  "routes": ["BGP中转", "优化专线"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": "具体解锁地区以官网实时节点标注与本地实测为准",
+  "aiCompatibility": "日常可用于 ChatGPT/Claude/Gemini 访问，建议优先选择美/日/新节点",
+  "performance": {
+    "stabilityNote": "套餐阶梯合理，建议新用户先以月付或低价年付小包验证本地运营商匹配度",
+    "peakHourNote": "晚高峰实际延迟与宽带运营商强相关，待补充多时段公开测速记录",
+    "lastTestDate": "2026-12-06（资料登记）"
+  },
+  "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "officialWebsite": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "isSponsored": true,
+  "editorialRankEligible": true,
+  "sourceRecords": [
+    {
+      "label": "站长提供光年梯官方推广链接、优惠码 GNT80 与打折前套餐价目",
+      "type": "用户提供资料",
+      "date": "2026-12-06",
+      "note": "包含基础18元/120G、晋级34元/220G、专业68元/450G、至尊130元及首推限时年付89元/年每月50G。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-06",
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "summary": "录入光年梯真实套餐、优惠码 GNT80 与推广链接，排定为 TiziHelp 推荐榜第 1 位。"
+    }
+  ]
+}

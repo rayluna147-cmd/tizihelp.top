@@ -1,0 +1,871 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import DeviceSelector from '@components/DeviceSelector.astro';
+import BrandFilterTable from '@components/BrandFilterTable.astro';
+import { CLIENTS_CATALOG } from '@data/clients/index';
+import { HELP_DIAGNOSTICS } from '@data/help/index';
+import { KNOWLEDGE_MATRIX } from '@data/routes/index';
+import { getAllDocs } from '@utils/content';
+
+const allDocs = await getAllDocs();
+const latestDocs = allDocs.slice(0, 8);
+const popularDocs = allDocs.filter((d) => d.data.featured).slice(0, 6);
+
+const hotSearches = [
+  { label: '2026梯子推荐', q: '梯子' },
+  { label: '稳定梯子', q: '稳定' },
+  { label: '便宜梯子', q: '便宜' },
+  { label: 'Clash Verge', q: 'Clash Verge' },
+  { label: 'Shadowrocket 小火箭', q: 'Shadowrocket' },
+  { label: '订阅失败', q: '订阅' },
+  { label: '节点超时', q: '超时' },
+  { label: 'DNS / FakeIP', q: 'DNS' },
+];
+
+const sixEntries = [
+  { code: '01', title: '2026 梯子推荐专题', desc: '独立梯子选购标准、预算拆解与避坑指南', href: '/ladder/recommend/' },
+  { code: '02', title: '2026 机场排行榜', desc: '六维透明评分模型与品牌入库核验机制', href: '/airport/ranking/' },
+  { code: '03', title: '客户端帮助中心', desc: 'Clash Verge、小火箭、V2RayN、v2rayNG、sing-box', href: '/clients/' },
+  { code: '04', title: '订阅导入与配置', desc: '从复制链接到分流规则验证的分步手册', href: '/subscription/' },
+  { code: '05', title: '网络故障诊断', desc: '订阅失败、连接超时、DNS 与 TUN 排查', href: '/help/' },
+  { code: '06', title: '品牌数据库与对比', desc: '动态筛选线路、协议与核验状态', href: '/brands/' },
+];
+
+const fourTasks = [
+  {
+    num: '01',
+    title: '选择机场与梯子',
+    desc: '按办公、AI 工具（ChatGPT/Claude/Gemini）、流媒体或轻度浏览建立选型标准，先月付试错再决定续费。',
+    links: [
+      { label: '2026 梯子推荐', href: '/ladder/recommend/' },
+      { label: '机场排行榜', href: '/airport/ranking/' },
+      { label: '性价比机场', href: '/airport/value/' },
+      { label: '便宜机场', href: '/airport/cheap/' },
+      { label: '稳定机场', href: '/airport/stable/' },
+    ],
+  },
+  {
+    num: '02',
+    title: '安装对应客户端',
+    desc: '根据 Windows、Mac、Android、iOS 或 Linux 平台选择活跃维护的客户端内核，规避已停更软件风险。',
+    links: [
+      { label: 'Clash Verge Rev', href: '/clients/clash-verge/' },
+      { label: 'Shadowrocket', href: '/clients/shadowrocket/' },
+      { label: 'V2RayN', href: '/clients/v2rayn/' },
+      { label: 'v2rayNG', href: '/clients/v2rayng/' },
+      { label: 'sing-box', href: '/clients/sing-box/' },
+    ],
+  },
+  {
+    num: '03',
+    title: '导入订阅与分流配置',
+    desc: '识别 Clash YAML 与通用 Base64 订阅格式，按步骤完成导入、延迟测试、规则模式与 TUN 模式启用。',
+    links: [
+      { label: '订阅总指南', href: '/subscription/guide/' },
+      { label: 'Clash 导入', href: '/subscription/clash/' },
+      { label: '小火箭导入', href: '/subscription/shadowrocket/' },
+      { label: 'V2RayN 导入', href: '/subscription/v2rayn/' },
+      { label: 'Stash 配置', href: '/subscription/stash/' },
+    ],
+  },
+  {
+    num: '04',
+    title: '解决连接与网络故障',
+    desc: '按症状快速定位订阅失效、节点全部 Timeout、晚高峰高延迟、DNS 污染、FakeIP 残留与系统代理断网。',
+    links: [
+      { label: '订阅失败', href: '/help/subscription/' },
+      { label: '节点超时', href: '/help/timeout/' },
+      { label: '连接失败', href: '/help/connection/' },
+      { label: 'DNS 异常', href: '/help/dns/' },
+      { label: 'TUN 模式', href: '/help/tun/' },
+    ],
+  },
+];
+
+const routeCompareRows = [
+  {
+    type: '直连线路（Direct）',
+    path: '本地宽带 → 公网跨境 → 海外节点',
+    stability: '较低（晚高峰易丢包抖动）',
+    price: '入门低价档',
+    bestFor: '轻度查资料、预算有限、备用线路',
+    href: '/routes/direct/',
+  },
+  {
+    type: 'BGP 多线中转（Relay）',
+    path: '本地宽带 → 国内 BGP 入口 → 优化链路 → 落地',
+    stability: '中高（改善三网跨网瓶颈）',
+    price: '主流性价比档',
+    bestFor: '日常办公、4K 视频、多设备综合使用',
+    href: '/routes/bgp/',
+  },
+  {
+    type: 'IPLC / IEPL 专线',
+    path: '国内专线入口 → 点对点跨境专线 → 海外落地',
+    stability: '高（晚高峰低延迟、抗公网拥塞）',
+    price: '中高端稳定档',
+    bestFor: '远程会议、高频 AI 交互、低延迟开发办公',
+    href: '/routes/iepl/',
+  },
+];
+
+const homeFaqs = [
+  {
+    q: '2026 年选择机场推荐时，最先应该看哪三个指标？',
+    a: '优先看三点：第一是线路类型（BGP 中转或 IEPL/IPLC 专线在晚高峰的丢包控制远优于普通直连）；第二是计费透明度和月付试错门槛（避免新手直接年付踩坑）；第三是协议与客户端兼容性（是否原生提供 Mihomo / Clash Verge、Shadowrocket、V2RayN 与 sing-box 可用的规范订阅）。',
+  },
+  {
+    q: '2026 年推荐榜为什么按「光年梯 → 极连云 → 快狸 → 速界 → 边缘节点 → 可信云」排序？',
+    a: '核心看入门门槛、限时年付性价比和套餐灵活度：第 1 名光年梯首推 89 元/年（每月 50G）年付小包且基础月付 18 元 120G，叠加优惠码 GNT80 门槛极低；第 2 名极连云套餐形态最全（96 元/年每月 60G + 月付 100G～1T + 399 元 600G 不限时）；第 3 名快狸（15 元起步、灵狸 35 元 250G）与第 4 名速界（15 元起步、极速版 25 元 130G）主打灵活月付；第 5 名边缘节点主打 25 元 100G 精简起步；第 6 名可信云月付大流量配额宽裕但缺少百元内年付小包。',
+  },
+  {
+    q: '首页的「2026机场推荐」和「2026梯子推荐」专题有什么区别？',
+    a: '首页聚焦机场选购方法论、线路与套餐对比、品牌数据库以及多平台客户端/排障总入口；独立的「2026梯子推荐」专题（/ladder/recommend/）则专门面向“梯子”搜索意图，系统对比传统商用 VPN、开源协议机场与自建方案，并提供新手 7 天月付验收清单。',
+  },
+  {
+    q: '只用来访问 ChatGPT、Claude、Gemini 或看 Netflix，该选什么线路和 IP？',
+    a: 'AI 与流媒体服务的核心瓶颈不在峰值带宽，而在落地 IP 的地区归属与风控洁净度。建议优先关注具备原生 IP 或干净落地、支持分流规则按域名指定地区的套餐，而非盲目追求极低价格的共享机房直连节点。',
+  },
+];
+---
+
+<BaseLayout
+  title="2026梯子推荐：稳定好用的梯子、性价比与选择指南｜TiziHelp"
+  description="2026梯子推荐指南，实测整理光年梯、极连云、快狸、速界、边缘节点、可信云等六家梯子套餐价格、优惠码、线路类型与多端客户端教程，帮你选到稳定好用的网络梯子。"
+  canonicalPath="/"
+>
+  <!-- HERO: First Screen — Clear Brand, 2026梯子推荐 H1, Direct Summary & Live Search -->
+  <section class="hero-manual section--surface">
+    <div class="container hero-grid">
+      <div class="hero-left fade-in">
+        <div class="hero-kicker">
+          <span class="tag tag--solid">TIZIHELP MANUAL · 2026</span>
+          <span class="type-meta">NETWORK HELP &amp; KNOWLEDGE CENTER</span>
+        </div>
+
+        <h1 class="type-display hero-title">
+          2026梯子推荐：稳定梯子、性价比与选购指南
+        </h1>
+
+        <p class="hero-lead">
+          系统整理 2026 好用梯子选购标准、光年梯/极连云/快狸/速界/边缘节点/可信云六家套餐与优惠码对比、中转与 IPLC/IEPL 专线科普，以及 Clash/小火箭/V2RayN/sing-box 客户端配置与排障手册。
+        </p>
+
+        <form action="/search/" method="get" class="hero-search" role="search" autocomplete="off">
+          <div class="hero-search-wrap">
+            <input
+              type="search"
+              id="hero-search-input"
+              name="q"
+              placeholder="搜索：2026梯子推荐、光年梯、Clash Verge、小火箭订阅、节点超时..."
+              aria-label="全站搜索"
+            />
+            <button type="submit" class="btn">搜索答案</button>
+          </div>
+          <div class="hero-suggest" id="hero-suggest" hidden role="listbox" aria-label="搜索联想结果"></div>
+        </form>
+
+        <div class="hero-hot">
+          <span class="type-meta">热门检索：</span>
+          {hotSearches.map((item) => (
+            <a href={`/search/?q=${encodeURIComponent(item.q)}`} class="hot-chip">
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="六大核心帮助入口">
+        <div class="hero-panel-head">
+          <span class="type-meta">QUICK DIRECTORY // 六大帮助入口</span>
+          <a href="/ladder/recommend/" class="type-meta" style="text-decoration:underline;">2026梯子推荐 →</a>
+        </div>
+        <ul class="hero-dir-list">
+          {sixEntries.map((entry) => (
+            <li>
+              <a href={entry.href} class="hero-dir-item">
+                <span class="hero-dir-code">{entry.code}</span>
+                <div>
+                  <strong>{entry.title}</strong>
+                  <span>{entry.desc}</span>
+                </div>
+                <span class="type-meta">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 01: Four Primary Tasks -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 01</span>
+        <div>
+          <h2 class="type-h2">你需要什么帮助？</h2>
+          <p class="section-sub">围绕选机场、装软件、导订阅、修故障四个真实步骤建立索引，按顺序完成即可从零跑通。</p>
+        </div>
+        <a href="/airport/selection-guide/" class="btn btn--outline btn--sm">完整选型清单 →</a>
+      </div>
+
+      <ol class="task-strip-list">
+        {fourTasks.map((task) => (
+          <li class="task-strip">
+            <div class="task-strip-num">{task.num}</div>
+            <div class="task-strip-body">
+              <h3 class="type-h3">{task.title}</h3>
+              <p class="type-caption" style="margin:0.35rem 0 0;">{task.desc}</p>
+            </div>
+            <div class="task-strip-links">
+              {task.links.map((l) => (
+                <a href={l.href} class="tag task-link-tag">{l.label}</a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02: Device Selector -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 02</span>
+        <div>
+          <h2 class="type-h2">按设备查找客户端与配置教程</h2>
+          <p class="section-sub">切换你的操作系统，直接获取对应的主力客户端、订阅导入步骤与高频系统故障排查。</p>
+        </div>
+        <a href="/clients/" class="btn btn--outline btn--sm">全部客户端百科 →</a>
+      </div>
+
+      <DeviceSelector />
+    </div>
+  </section>
+
+  <!-- 03: 2026 Airport Selection & Route Comparison -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 03</span>
+        <div>
+          <h2 class="type-h2">2026 梯子选择指南：线路类型、套餐价格与专题对比</h2>
+          <p class="section-sub">不同预算和使用场景对应的线路架构差异显著。先看懂直连、BGP 中转与 IPLC/IEPL 专线，再进入细分专题对比。</p>
+        </div>
+        <a href="/ladder/recommend/" class="btn btn--sm">2026 梯子推荐专题 →</a>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.75rem;">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>线路架构类型</th>
+              <th>典型传输路径</th>
+              <th>晚高峰稳定性</th>
+              <th>套餐价格区间</th>
+              <th>核心适用场景</th>
+              <th>技术百科</th>
+            </tr>
+          </thead>
+          <tbody>
+            {routeCompareRows.map((row) => (
+              <tr>
+                <td><strong>{row.type}</strong></td>
+                <td>{row.path}</td>
+                <td>{row.stability}</td>
+                <td>{row.price}</td>
+                <td>{row.bestFor}</td>
+                <td><a href={row.href} style="text-decoration:underline;font-weight:600;">查看详情 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="topic-index-grid">
+        <a href="/airport/recommend/" class="topic-index-row">
+          <span class="manual-code">AP-01</span>
+          <div>
+            <strong>2026 机场推荐与场景选型</strong>
+            <span>按办公、AI 工具、流媒体与多设备拆解配置策略</span>
+          </div>
+        </a>
+        <a href="/ladder/recommend/" class="topic-index-row">
+          <span class="manual-code">LD-01</span>
+          <div>
+            <strong>2026 梯子推荐独立专题</strong>
+            <span>VPN vs 机场 vs 自建对比与新手 7 天月付验收法</span>
+          </div>
+        </a>
+        <a href="/airport/ranking/" class="topic-index-row">
+          <span class="manual-code">AP-02</span>
+          <div>
+            <strong>2026 机场排行榜方法论</strong>
+            <span>六维评分模型与未核验品牌排除机制说明</span>
+          </div>
+        </a>
+        <a href="/airport/compare/" class="topic-index-row">
+          <span class="manual-code">AP-03</span>
+          <div>
+            <strong>2026 机场对比维度拆解</strong>
+            <span>套餐价格、流量倍率、并发设备与落地 IP 对比</span>
+          </div>
+        </a>
+        <a href="/airport/stable/" class="topic-index-row">
+          <span class="manual-code">AP-06</span>
+          <div>
+            <strong>2026 稳定机场选择指南</strong>
+            <span>专线冗余、晚高峰丢包控制与三网优化要点</span>
+          </div>
+        </a>
+        <a href="/airport/cheap/" class="topic-index-row">
+          <span class="manual-code">AP-05</span>
+          <div>
+            <strong>2026 便宜机场与月付避坑</strong>
+            <span>低价套餐常见倍率陷阱与按量计费实算</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: Brand Database (Dynamic) -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 04</span>
+        <div>
+          <h2 class="type-h2">2026 六家热门梯子推荐榜与品牌档案库</h2>
+          <p class="section-sub">按综合性价比与入门门槛排序：1. 光年梯（GNT80）→ 2. 极连云（JLY888）→ 3. 快狸（kl888）→ 4. 速界（sujie888）→ 5. 边缘节点（xk808）→ 6. 可信云（kxy80）。数据统一读取自 src/data/brands/records/。</p>
+        </div>
+        <a href="/brands/" class="btn btn--outline btn--sm">进入完整品牌库 →</a>
+      </div>
+
+      <BrandFilterTable />
+    </div>
+  </section>
+
+  <!-- 05: Client Encyclopedia -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 05</span>
+        <div>
+          <h2 class="type-h2">客户端帮助中心（10 款核心软件百科）</h2>
+          <p class="section-sub">覆盖桌面与移动端主流代理客户端，明确标注内核演进与停更状态，避免误用过时版本。</p>
+        </div>
+        <a href="/clients/" class="btn btn--outline btn--sm">全部客户端 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>客户端名称</th>
+              <th>支持平台</th>
+              <th>核心引擎</th>
+              <th>维护状态</th>
+              <th>定位说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLIENTS_CATALOG.map((c) => (
+              <tr>
+                <td><code>{c.code}</code></td>
+                <td><a href={c.url} style="font-weight:700;text-decoration:underline;">{c.name}</a></td>
+                <td>{c.platforms}</td>
+                <td><code>{c.core}</code></td>
+                <td><span class="tag">{c.status}</span></td>
+                <td>{c.summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: Routes, IP & Protocol Matrix (Dark Section) -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 06</span>
+        <div>
+          <h2 class="type-h2">线路、IP 与协议技术知识矩阵</h2>
+          <p class="section-sub">理解底层传输路径、落地 IP 归属与协议栈特性，是看懂机场宣传参数、避免盲目付费的关键。</p>
+        </div>
+        <a href="/knowledge/" class="btn btn--outline btn--sm">知识库总览 →</a>
+      </div>
+
+      <div class="knowledge-grid">
+        {KNOWLEDGE_MATRIX.map((col) => (
+          <div class="knowledge-col">
+            <div class="knowledge-col-head">
+              <span class="type-meta" style="color:var(--ink-inverse-muted);">{col.code} // CATEGORY</span>
+              <h3 class="type-h3" style="margin-top:0.2rem;">{col.group}</h3>
+            </div>
+            <ul class="knowledge-list">
+              {col.items.map((item) => (
+                <li>
+                  <a href={item.url} class="knowledge-item">
+                    <span>{item.label}</span>
+                    <span class="tag tag--dark">{item.tag}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 07: Network Troubleshooting Index -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 07</span>
+        <div>
+          <h2 class="type-h2">网络故障诊断索引</h2>
+          <p class="section-sub">直接按当前遇到的故障症状进入对应排查手册，按发生概率从高到低逐项修复。</p>
+        </div>
+        <a href="/help/" class="btn btn--outline btn--sm">故障诊断中心 →</a>
+      </div>
+
+      <ul class="manual-list">
+        {HELP_DIAGNOSTICS.map((item) => (
+          <li class="manual-row">
+            <span class="manual-code">{item.code}</span>
+            <div>
+              <a href={item.url} style="font-weight:700;font-size:1.02rem;display:inline-block;">
+                {item.symptom} — {item.title}
+              </a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">快速检查：{item.quickCheck}</p>
+            </div>
+            <a href={item.url} class="btn btn--outline btn--sm">排查步骤 →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08: Popular & Latest Tutorials -->
+  <section class="section">
+    <div class="container dual-feed">
+      <div>
+        <p class="type-meta" style="margin-bottom:0.3rem;">SEC 08A // FEATURED MANUALS</p>
+        <h2 class="type-h2" style="margin-bottom:1.25rem;">热门问题与精选指南</h2>
+        <ul class="manual-list">
+          {popularDocs.map((doc) => (
+            <li class="manual-row" style="grid-template-columns:62px minmax(0,1fr);padding:0.9rem 0.25rem;">
+              <span class="manual-code">{doc.data.manualCode}</span>
+              <div>
+                <a href={doc.data.targetUrl} style="font-weight:600;display:block;">{doc.data.title}</a>
+                <span class="type-caption" style="font-size:0.82rem;">{doc.data.categoryLabel} · 更新于 {doc.data.updatedAt}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="type-meta" style="margin-bottom:0.3rem;">SEC 08B // LATEST UPDATES</p>
+        <h2 class="type-h2" style="margin-bottom:1.25rem;">最新教程与技术百科</h2>
+        <ul class="manual-list">
+          {latestDocs.map((doc) => (
+            <li class="manual-row" style="grid-template-columns:62px minmax(0,1fr);padding:0.9rem 0.25rem;">
+              <span class="manual-code">{doc.data.manualCode}</span>
+              <div>
+                <a href={doc.data.targetUrl} style="font-weight:600;display:block;">{doc.data.title}</a>
+                <span class="type-caption" style="font-size:0.82rem;">{doc.data.contentType} · {doc.data.updatedAt}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09: Homepage FAQ -->
+  <section class="section section--surface" style="border-bottom:none;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">SEC 09</span>
+        <div>
+          <h2 class="type-h2">2026 梯子选择常见问题</h2>
+          <p class="section-sub">针对新手选购机场、梯子与品牌透明度的高频疑问解答。</p>
+        </div>
+        <a href="/faq/" class="btn btn--outline btn--sm">全部 FAQ →</a>
+      </div>
+
+      <div class="faq-list">
+        {homeFaqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-answer">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-manual {
+    padding-block: clamp(2.5rem, 4.5vw, 4rem);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: 2.75rem;
+    align-items: start;
+  }
+
+  .hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead {
+    margin: 0 0 1.5rem;
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    line-height: 1.72;
+    max-width: 62ch;
+  }
+
+  .hero-search {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .hero-search-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .hero-search-wrap input {
+    border: none;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+    background: transparent;
+    min-width: 0;
+  }
+
+  .hero-search-wrap input:focus {
+    outline: none;
+  }
+
+  .hero-search-wrap .btn {
+    border: none;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+    padding-inline: 1.4rem;
+  }
+
+  .hero-suggest {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    z-index: 90;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .hero-suggest :global(a) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.875rem;
+  }
+
+  .hero-suggest :global(a:hover) {
+    background-color: var(--bg-primary);
+  }
+
+  .hero-hot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hot-chip {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-primary);
+    background-color: var(--bg-primary);
+    color: var(--ink-secondary);
+  }
+
+  .hot-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .hero-right {
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-primary);
+  }
+
+  .hero-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    background-color: var(--bg-subtle);
+  }
+
+  .hero-dir-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-dir-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.78rem 1rem;
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .hero-dir-list li:last-child .hero-dir-item {
+    border-bottom: none;
+  }
+
+  .hero-dir-item:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .hero-dir-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .hero-dir-item strong {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .hero-dir-item div span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    margin-top: 0.12rem;
+  }
+
+  /* Task Strips */
+  .task-strip-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .task-strip {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .task-strip-num {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .task-strip-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .task-link-tag:hover {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--ink-inverse);
+  }
+
+  /* Topic Index Grid */
+  .topic-index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border-strong);
+    border-left: 1px solid var(--border-primary);
+  }
+
+  .topic-index-row {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.1rem;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .topic-index-row:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .topic-index-row strong {
+    display: block;
+    font-size: 0.94rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .topic-index-row div span {
+    display: block;
+    font-size: 0.81rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Dark Knowledge Matrix */
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .knowledge-col {
+    border-top: 2px solid var(--ink-inverse);
+    padding-top: 1rem;
+  }
+
+  .knowledge-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .knowledge-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border-dark);
+    font-size: 0.92rem;
+  }
+
+  .knowledge-item:hover {
+    padding-left: 0.35rem;
+  }
+
+  .dual-feed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  @media (max-width: 1000px) {
+    .hero-grid,
+    .knowledge-grid,
+    .dual-feed {
+      grid-template-columns: 1fr;
+    }
+    .topic-index-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .task-strip {
+      grid-template-columns: 48px minmax(0, 1fr);
+    }
+    .task-strip-links {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .topic-index-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('hero-search-input');
+    const box = document.getElementById('hero-suggest');
+    if (!input || !box) return;
+
+    let indexCache = null;
+
+    const loadIndex = async () => {
+      if (indexCache) return indexCache;
+      try {
+        const res = await fetch('/search-index.json');
+        indexCache = await res.json();
+      } catch {
+        indexCache = [];
+      }
+      return indexCache;
+    };
+
+    input.addEventListener('input', async () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 1) {
+        box.setAttribute('hidden', '');
+        box.innerHTML = '';
+        return;
+      }
+      const data = await loadIndex();
+      const matches = data
+        .filter((item) => {
+          const hay = `${item.title} ${item.description} ${(item.keywords || []).join(' ')} ${item.category}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .slice(0, 6);
+
+      if (matches.length === 0) {
+        box.setAttribute('hidden', '');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = matches
+        .map(
+          (m) =>
+            `<a href="${m.url}" role="option"><span><strong>${m.title}</strong></span><span class="tag">${m.type}</span></a>`
+        )
+        .join('');
+      box.removeAttribute('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target) && e.target !== input) {
+        box.setAttribute('hidden', '');
+      }
+    });
+  })();
+</script>

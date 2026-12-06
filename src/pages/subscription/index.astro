@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getDocsBySection } from '@utils/content';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const subDocs = await getDocsBySection('subscription');
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '订阅与配置', url: '/subscription/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: '机场订阅导入与配置教程中心',
+    description: '涵盖 Clash、Clash Verge、Shadowrocket 小火箭、V2RayN、v2rayNG、Stash 的分步订阅导入与分流验证指南。',
+    url: '/subscription/',
+    items: subDocs.map((d) => ({ name: d.data.title, url: d.data.targetUrl })),
+  }),
+];
+---
+
+<BaseLayout
+  title="订阅与配置教程：Clash、小火箭、V2RayN 订阅导入步骤｜TiziHelp"
+  description="一步步完成机场订阅导入与代理分流配置，包含 Clash Verge、Shadowrocket、V2RayN、v2rayNG、Stash 完整步骤与报错排查。"
+  canonicalPath="/subscription/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">订阅与配置</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">SECTION 03 // SUBSCRIPTION MANUALS</p>
+      <h1 class="type-h1">订阅导入与配置教程</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:68ch;">
+        每篇操作教程严格遵循“操作前准备 → 分步导入 → 验证连接 → 常见错误与修复”结构，按你使用的客户端直接进入对应手册。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <ul class="manual-list">
+        {subDocs.map((doc) => (
+          <li class="manual-row">
+            <span class="manual-code">{doc.data.manualCode}</span>
+            <div>
+              <a href={doc.data.targetUrl} style="font-weight:700;font-size:1.05rem;display:inline-block;">
+                {doc.data.title}
+              </a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">{doc.data.description}</p>
+            </div>
+            <a href={doc.data.targetUrl} class="btn btn--outline btn--sm">开始操作 →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

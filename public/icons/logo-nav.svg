@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" fill="none" role="img" aria-label="TiziHelp 梯子帮助">
+  <rect x="2" y="4" width="40" height="40" rx="1.5" fill="#181A1B"/>
+  <rect x="6" y="8" width="32" height="32" stroke="#777D80" stroke-width="1"/>
+  <rect x="10" y="13" width="24" height="3.8" fill="#F4F5F5"/>
+  <rect x="20.1" y="16.8" width="3.8" height="18.2" fill="#F4F5F5"/>
+  <rect x="10" y="22" width="6" height="2.6" fill="#D9DDDF"/>
+  <rect x="10" y="28" width="6" height="2.6" fill="#777D80"/>
+  <rect x="28" y="29" width="6" height="6" fill="#F4F5F5"/>
+  <text x="54" y="25" fill="#181A1B" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="0.06em">梯子帮助</text>
+  <text x="54" y="40" fill="#777D80" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" letter-spacing="0.16em">TIZIHELP / MANUAL</text>
+</svg>

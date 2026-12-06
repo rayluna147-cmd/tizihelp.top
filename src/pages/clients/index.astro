@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { CLIENTS_CATALOG } from '@data/clients/index';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: '代理客户端帮助中心',
+    description: '涵盖 Clash、Clash Verge Rev、Clash Meta、Shadowrocket、Quantumult X、Stash、V2RayN、v2rayNG 与 sing-box 的完整使用百科。',
+    url: '/clients/',
+    items: CLIENTS_CATALOG.map((c) => ({ name: c.name, url: c.url })),
+  }),
+];
+---
+
+<BaseLayout
+  title="客户端帮助中心：Clash、Shadowrocket、V2RayN 与 sing-box 百科｜TiziHelp"
+  description="系统整理 Windows、Mac、Android、iOS、Linux 全平台主流代理客户端百科，含内核演进、支持协议、订阅格式与排障指南。"
+  canonicalPath="/clients/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">客户端中心</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">SECTION 02 // CLIENT ENCYCLOPEDIA</p>
+      <h1 class="type-h1">客户端帮助中心</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:68ch;">
+        覆盖 10 款主流代理软件与内核。按平台或协议选择适合自己的客户端，并优先使用仍在活跃维护的版本。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>客户端</th>
+              <th>平台</th>
+              <th>核心</th>
+              <th>状态</th>
+              <th>简介</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLIENTS_CATALOG.map((c) => (
+              <tr>
+                <td><code>{c.code}</code></td>
+                <td><a href={c.url} style="font-weight:700;text-decoration:underline;">{c.name}</a></td>
+                <td>{c.platforms}</td>
+                <td><code>{c.core}</code></td>
+                <td><span class="tag">{c.status}</span></td>
+                <td>{c.summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

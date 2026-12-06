@@ -1,0 +1,60 @@
+{
+  "brandId": "TH-BRAND-05",
+  "rank": 5,
+  "brandName": "边缘节点",
+  "slug": "bianyuan",
+  "aliases": ["边缘", "EdgeNova", "边缘节点机场"],
+  "couponCode": "xk808",
+  "featuredPlan": "基础套餐：25元/月（100G）",
+  "rankingReason": "精简单档定位排第五：基础套餐 25元/月 100G 结构简单直接，不玩复杂套餐文字游戏，但起步价高于前四家且缺少 89/96 元级超低价年付小包，因此排在第五位，优惠码 xk808。",
+  "reviewUrl": "/reviews/bianyuan/",
+  "description": "边缘节点位列 TiziHelp 2026 推荐榜第 5 位，基础套餐打折前 25元/月 100G 流量，定位简洁务实，适合预算在 20～25元档、注重省心直选的用户，优惠码 xk808。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "monthlyPriceCny": 25,
+      "annualPriceCny": null,
+      "trafficGb": 100,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 25元/月 100G 流量，结账时可输入优惠码 xk808 享受折扣"
+    }
+  ],
+  "monthlyPrice": "25元/月（基础100G）",
+  "annualPrice": "以官网实时周期方案为准",
+  "traffic": "100G/月起",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP中转", "优化专线"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": "以官网实时节点状态为准",
+  "aiCompatibility": "支持常规 AI 工具与开发资源访问",
+  "performance": {
+    "stabilityNote": "基础档位起步即 100G，适合不想在 50G 小流量档反复焦虑的用户",
+    "peakHourNote": "建议结合优惠码 xk808 先体验一个月核验本地宽带晚高峰表现",
+    "lastTestDate": "2026-12-06（资料登记）"
+  },
+  "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "officialWebsite": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "isSponsored": true,
+  "editorialRankEligible": true,
+  "sourceRecords": [
+    {
+      "label": "站长提供边缘节点官方推广链接、优惠码 xk808 与基础套餐价目",
+      "type": "用户提供资料",
+      "date": "2026-12-06",
+      "note": "打折前基础套餐价格为 25元/月 100G 流量。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-06",
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "summary": "录入边缘节点基础套餐、优惠码 xk808 与推广链接，排定为 TiziHelp 推荐榜第 5 位。"
+    }
+  ]
+}

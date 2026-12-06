@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandFilterTable from '@components/BrandFilterTable.astro';
+import { getDocsBySection } from '@utils/content';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const reviewDocs = await getDocsBySection('reviews');
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '机场评测', url: '/reviews/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: 'TiziHelp 机场评测与核验中心',
+    description: '公开机场评测方法论、首批 6 家品牌入库核验进度与多维评测报告目录。',
+    url: '/reviews/',
+    items: reviewDocs.map((d) => ({ name: d.data.title, url: d.data.targetUrl })),
+  }),
+];
+---
+
+<BaseLayout
+  title="梯子评测中心：评测框架、透明核验与品牌档案｜TiziHelp"
+  description="了解 TiziHelp 如何独立核验梯子品牌的线路、套餐、晚高峰稳定性与协议兼容性。"
+  canonicalPath="/reviews/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">梯子评测</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">REVIEWS &amp; VERIFICATION</p>
+      <h1 class="type-h1">梯子评测与品牌核验中心</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:70ch;">
+        坚持“无实测不打分、无核验不入榜”。以下列出本站评测框架文章与品牌库当前核验状态。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="manual-list">
+        {reviewDocs.map((doc) => (
+          <li class="manual-row">
+            <span class="manual-code">{doc.data.manualCode}</span>
+            <div>
+              <a href={doc.data.targetUrl} style="font-weight:700;font-size:1.05rem;display:inline-block;">
+                {doc.data.title}
+              </a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">{doc.data.description}</p>
+            </div>
+            <a href={doc.data.targetUrl} class="btn btn--outline btn--sm">查看评测框架 →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface" style="border-bottom:none;">
+    <div class="container">
+      <BrandFilterTable />
+    </div>
+  </section>
+</BaseLayout>

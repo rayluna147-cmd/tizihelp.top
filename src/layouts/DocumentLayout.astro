@@ -1,0 +1,312 @@
+---
+import '@styles/article.css';
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '@utils/site';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  type BreadcrumbEntry,
+} from '@utils/schema';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface SourceItem {
+  label: string;
+  type: string;
+  url?: string;
+  note?: string;
+}
+
+interface Props {
+  title: string;
+  htmlTitle?: string;
+  description: string;
+  canonicalPath: string;
+  manualCode: string;
+  categoryLabel: string;
+  contentType: string;
+  directAnswer: string;
+  publishedAt: string;
+  updatedAt: string;
+  readingTime?: string;
+  keywords?: string[];
+  schemaType?: 'Article' | 'TechArticle' | 'HowTo' | 'BlogPosting';
+  breadcrumbs: BreadcrumbEntry[];
+  headings?: HeadingItem[];
+  faqs?: { q: string; a: string }[];
+  sources?: SourceItem[];
+  relatedUrls?: { title: string; url: string }[];
+  prevUrl?: { title: string; url: string };
+  nextUrl?: { title: string; url: string };
+}
+
+const {
+  title,
+  htmlTitle,
+  description,
+  canonicalPath,
+  manualCode,
+  categoryLabel,
+  contentType,
+  directAnswer,
+  publishedAt,
+  updatedAt,
+  readingTime,
+  keywords = [],
+  schemaType = 'Article',
+  breadcrumbs,
+  headings = [],
+  faqs = [],
+  sources = [],
+  relatedUrls = [],
+  prevUrl,
+  nextUrl,
+} = Astro.props;
+
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const resolvedHtmlTitle = htmlTitle || `${title}｜${SITE.brandEn}`;
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    type: schemaType,
+    title,
+    description,
+    url: canonicalPath,
+    publishedAt,
+    updatedAt,
+    keywords,
+  }),
+];
+---
+
+<BaseLayout
+  title={resolvedHtmlTitle}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  schemas={schemas}
+>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        {breadcrumbs.map((bc, idx) => (
+          <>
+            {idx > 0 && <span class="breadcrumb-sep">/</span>}
+            {idx === breadcrumbs.length - 1 ? (
+              <span aria-current="page">{bc.name}</span>
+            ) : (
+              <a href={bc.url}>{bc.name}</a>
+            )}
+          </>
+        ))}
+      </nav>
+
+      <div class="doc-header-grid">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.85rem;">
+            <span class="tag tag--solid">{manualCode}</span>
+            <span class="tag">{categoryLabel}</span>
+            <span class="tag">{contentType}</span>
+          </div>
+          <h1 class="type-h1">{title}</h1>
+          <p class="type-caption" style="margin:0.85rem 0 0;max-width:68ch;">
+            {description}
+          </p>
+        </div>
+
+        <aside class="doc-meta-box" aria-label="文档元数据">
+          <div class="doc-meta-row">
+            <span class="doc-meta-label">DOC ID</span>
+            <span>{manualCode}</span>
+          </div>
+          <div class="doc-meta-row">
+            <span class="doc-meta-label">PUBLISHED</span>
+            <time datetime={publishedAt}>{publishedAt}</time>
+          </div>
+          <div class="doc-meta-row">
+            <span class="doc-meta-label">UPDATED</span>
+            <time datetime={updatedAt}>{updatedAt}</time>
+          </div>
+          {readingTime && (
+            <div class="doc-meta-row">
+              <span class="doc-meta-label">READ TIME</span>
+              <span>{readingTime}</span>
+            </div>
+          )}
+          <div class="doc-meta-row">
+            <span class="doc-meta-label">TYPE</span>
+            <span>{contentType}</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="container doc-shell">
+    <article class="doc-main">
+      <section class="direct-answer" aria-label="核心结论摘要">
+        <p class="direct-answer-label">DIRECT ANSWER // 核心结论与速查摘要</p>
+        <p>{directAnswer}</p>
+      </section>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {faqs.length > 0 && (
+        <section style="margin-top:3rem;" aria-labelledby="doc-faq-heading">
+          <p class="type-meta" style="margin-bottom:0.35rem;">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="doc-faq-heading" class="type-h2" style="margin-bottom:1.25rem;">常见问题解答</h2>
+          <div class="faq-list">
+            {faqs.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <div class="faq-answer">{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="doc-sources" aria-labelledby="doc-sources-heading">
+          <p class="type-meta" style="margin:0 0 0.25rem;">DATA & SOURCE ATTRIBUTION</p>
+          <h2 id="doc-sources-heading" class="type-h3">参考资料与信息来源标注</h2>
+          <ul class="doc-sources-list">
+            {sources.map((src) => (
+              <li class="doc-sources-item">
+                <span class="tag">{src.type}</span>
+                {src.url ? (
+                  <a href={src.url} style="text-decoration:underline;font-weight:600;">{src.label}</a>
+                ) : (
+                  <strong>{src.label}</strong>
+                )}
+                {src.note && <span>— {src.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {relatedUrls.length > 0 && (
+        <section style="margin-top:2.75rem;" aria-labelledby="doc-related-heading">
+          <p class="type-meta" style="margin-bottom:0.35rem;">RELATED MANUALS</p>
+          <h2 id="doc-related-heading" class="type-h3" style="margin-bottom:0.9rem;">相关阅读与延伸指引</h2>
+          <ul class="manual-list">
+            {relatedUrls.map((rel, idx) => (
+              <li class="manual-row" style="grid-template-columns:48px minmax(0,1fr) auto;padding:0.85rem 0.25rem;">
+                <span class="manual-code">0{idx + 1}</span>
+                <a href={rel.url} style="font-weight:600;">{rel.title}</a>
+                <a href={rel.url} class="type-meta" aria-label={`查看 ${rel.title}`}>查看 →</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(prevUrl || nextUrl) && (
+        <nav class="doc-prev-next" aria-label="上一篇与下一篇">
+          {prevUrl ? (
+            <a href={prevUrl.url} class="doc-nav-box">
+              <span class="type-meta">← 上一步 / 上一篇</span>
+              <strong>{prevUrl.title}</strong>
+            </a>
+          ) : <div />}
+          {nextUrl && (
+            <a href={nextUrl.url} class="doc-nav-box" style="text-align:right;">
+              <span class="type-meta">下一步 / 下一篇 →</span>
+              <strong>{nextUrl.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <div class="doc-actions">
+        <a href="/" class="btn btn--outline btn--sm">← 返回帮助中心首页</a>
+        <div style="display:flex;gap:0.6rem;align-items:center;">
+          <button type="button" class="btn btn--outline btn--sm" id="copy-doc-url">复制本文链接</button>
+          <a href="/about/contact/" class="btn btn--outline btn--sm">内容纠错反馈</a>
+        </div>
+      </div>
+    </article>
+
+    {tocItems.length > 0 && (
+      <aside class="doc-toc" aria-label="本文目录">
+        <p class="doc-toc-title">ON THIS PAGE // 目录</p>
+        <ul class="doc-toc-list">
+          {tocItems.map((h) => (
+            <li>
+              <a
+                href={`#${h.slug}`}
+                class={`doc-toc-link ${h.depth === 3 ? 'doc-toc-link--sub' : ''}`}
+                data-toc-link={h.slug}
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('reading-progress');
+    if (bar) {
+      const onScroll = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    const copyBtn = document.getElementById('copy-doc-url');
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = '已复制链接';
+          setTimeout(() => {
+            copyBtn.textContent = '复制本文链接';
+          }, 1800);
+        } catch {
+          copyBtn.textContent = '复制失败，请手动复制地址栏';
+        }
+      });
+    }
+
+    const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const map = new Map();
+      tocLinks.forEach((link) => {
+        const slug = link.getAttribute('data-toc-link');
+        const target = slug ? document.getElementById(slug) : null;
+        if (target) map.set(target, link);
+      });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((l) => l.classList.remove('is-active'));
+              const active = map.get(entry.target);
+              if (active) active.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-80px 0px -70% 0px' }
+      );
+      map.forEach((_, el) => observer.observe(el));
+    }
+  })();
+</script>

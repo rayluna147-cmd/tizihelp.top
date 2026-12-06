@@ -1,0 +1,197 @@
+keyword,keyword_group,search_intent,target_url,supporting_keywords,priority,competition,serp_observation,source,verified_search_volume,research_date,content_status
+机场推荐,核心机场词,commercial,https://tizihelp.top/airport/recommend/,"好用的机场推荐;2026机场推荐;中文机场推荐",P0,high,"Bing/Google 中文结果以独立评测博客、GitHub 导航清单与 YouTube 视频评测为主，推广软文密集，缺少透明评测标准",seed_matrix,unknown,2026-12-06,planned
+梯子推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"2026梯子推荐;好用梯子推荐;电脑梯子推荐;手机梯子推荐",P0,high,"Bing/Google 中文结果包含大量评测站、导航站与问答帖，用户关注稳定性与新手上手门槛",seed_matrix,unknown,2026-12-06,published
+机场排名,核心机场词,commercial,https://tizihelp.top/airport/ranking/,"机场综合排名;好用机场排名;稳定机场排名",P0,high,"独立评测站与 GitHub 榜单页面占主导，普遍缺乏可复核的评分维度说明",seed_matrix,unknown,2026-12-06,planned
+机场排行榜,核心机场词,commercial,https://tizihelp.top/airport/ranking/,"2026机场排行榜;中文机场排行榜;梯子排行榜",P0,high,"评测博客与聚合排行页竞争激烈，结构化对比表与更新日期更容易获得点击",seed_matrix,unknown,2026-12-06,planned
+机场评测,核心机场词,commercial,https://tizihelp.top/reviews/,"机场深度评测;机场真实评测;梯子评测",P0,high,"以独立博客长文、测速图集与 YouTube 实测视频为主，客观披露方法论的页面较稀缺",seed_matrix,unknown,2026-12-06,planned
+机场对比,核心机场词,commercial,https://tizihelp.top/airport/compare/,"机场横向对比;各家机场对比;线路与价格对比",P0,medium,"SERP 多为分散的评测文，缺少按线路类型、协议、月付价格和客户端兼容性的系统对比矩阵",seed_matrix,unknown,2026-12-06,planned
+性价比机场,核心机场词,commercial,https://tizihelp.top/airport/value/,"高性价比机场推荐;学生党性价比机场;平价中转机场",P0,high,"独立博客与 GitHub 推荐页居多，用户重点权衡单价、晚高峰可用性与月付门槛",seed_matrix,unknown,2026-12-06,planned
+便宜机场,核心机场词,commercial,https://tizihelp.top/airport/cheap/,"一元机场替代;低价机场推荐;便宜稳定机场",P0,high,"大量推广站与低价合集页竞争，但多数忽略超售风险、倍率陷阱与跑路提示",seed_matrix,unknown,2026-12-06,planned
+稳定机场,核心机场词,commercial,https://tizihelp.top/airport/stable/,"长期稳定机场;晚高峰稳定梯子;办公稳定机场",P0,high,"SERP 以专线/中转评测文章和老牌机场盘点为主，用户高度重视运维时长与 SLA 口碑",seed_matrix,unknown,2026-12-06,planned
+机场测速,核心机场词,informational,https://tizihelp.top/about/testing-methodology/,"机场测速方法;机场晚高峰测速;流媒体测速指标",P1,medium,"常见于测速频道截图、Telegram 测速图与博客文章，系统讲解测试方法与误区的内容偏少",seed_matrix,unknown,2026-12-06,planned
+机场价格,核心机场词,commercial,https://tizihelp.top/brands/,"机场套餐价格;机场多少钱一个月;梯子价格对比",P1,medium,"SERP 多为单家机场介绍页，缺少统一口径的月付/季付/按量价格区间参考",seed_matrix,unknown,2026-12-06,planned
+机场月付推荐,核心机场词,commercial,https://tizihelp.top/airport/recommend/,"支持月付的机场;月付梯子推荐;新手月付机场",P1,medium,"评测博客与问答社区高频出现，月付可降低试错与跑路风险，商业转化意图明确",seed_matrix,unknown,2026-12-06,planned
+机场年付推荐,核心机场词,commercial,https://tizihelp.top/airport/stable/,"老牌年付机场;长期年付梯子;不限时套餐机场",P1,medium,"老牌机场评测与优惠合集占主流，用户关注品牌存续时间与退款/风控提示",seed_matrix,unknown,2026-12-06,planned
+机场哪个好,核心机场词,commercial,https://tizihelp.top/airport/how-to-choose/,"梯子哪个好用;新手选哪个机场;机场推荐怎么看",P0,high,"知乎类问答、Reddit/V2EX 讨论帖与评测博客混排，适合用决策树与场景对照承接",seed_matrix,unknown,2026-12-06,planned
+机场怎么选,核心机场词,informational,https://tizihelp.top/airport/how-to-choose/,"新手如何选择机场;选机场看什么指标;避坑选机场",P0,medium,"SERP 以科普博客与论坛经验帖为主，系统化拆解线路、协议、IP 与计费规则的教程有优势",seed_matrix,unknown,2026-12-06,planned
+机场购买指南,核心机场词,commercial,https://tizihelp.top/airport/how-to-choose/,"梯子购买教程;机场订阅购买注意事项;按量套餐怎么买",P1,medium,"独立教程站与新手向博客较多，强调支付方式、邮箱安全与避免一次性大额充值",seed_matrix,unknown,2026-12-06,planned
+好用的梯子,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"稳定好用的梯子;电脑好用的梯子;国内能用的梯子",P0,high,"Bing 中文搜索高频泛词，结果混杂广告页、导航站与博客评测",seed_matrix,unknown,2026-12-06,published
+翻墙机场推荐,核心机场词,commercial,https://tizihelp.top/airport/recommend/,"科学上网机场推荐;稳定翻墙梯子;机场节点推荐",P1,high,"Google 中文结果以境外独立博客、GitHub 项目和 YouTube 视频为主",seed_matrix,unknown,2026-12-06,planned
+按量付费机场,核心机场词,commercial,https://tizihelp.top/airport/value/,"不限时流量机场;备用机场推荐;轻度使用机场",P1,medium,"评测博客与论坛求推荐帖常见，适合轻度查阅资料与作为主力备用路线",seed_matrix,unknown,2026-12-06,planned
+老牌机场推荐,核心机场词,commercial,https://tizihelp.top/airport/stable/,"运营多年机场;靠谱老牌机场;不易跑路机场",P1,high,"SERP 以老牌机场盘点与口碑对比文为主，用户警惕新开短命站点",seed_matrix,unknown,2026-12-06,planned
+机场品牌大全,核心机场词,navigational,https://tizihelp.top/brands/,"主流机场汇总;机场信息库;机场参数档案",P2,low,"多为无维护的导航清单页，结构化字段与核验时间标注可形成差异化",seed_matrix,unknown,2026-12-06,planned
+机场导航与帮助,核心机场词,navigational,https://tizihelp.top/airport/,"梯子帮助中心;机场使用手册;机场入门导航",P2,low,"导航类页面普遍只放推广链接，缺乏配套客户端与排障知识体系",seed_matrix,unknown,2026-12-06,planned
+2026机场推荐,核心机场词,commercial,https://tizihelp.top/,"2026年机场推荐;2026好用机场;2026科学上网推荐",P0,high,"年份限定高频核心商业词，首页聚焦品牌资料、透明核验标准与全站客户端/线路导航更具权威性",v2_seo_expansion,unknown,2026-12-06,published
+2026梯子推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"2026年梯子推荐;2026好用梯子;2026梯子指南",P0,high,"年份限定梯子高频商业词，独立专题页系统拆解 VPN/机场差异、套餐档位、线路与月付验收",v2_seo_expansion,unknown,2026-12-06,published
+好用梯子推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"比较好用的梯子;日常好用梯子;多端好用梯子",P0,high,"新手口语化核心推荐词，需结合设备客户端匹配与分流体验建立真实选型标准",v2_seo_expansion,unknown,2026-12-06,published
+稳定梯子推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"长期稳定梯子;晚高峰稳定梯子;不易失联梯子",P0,high,"用户重点关注晚高峰丢包、多入口容灾与主备双线策略，避免过度依赖单一低价服务",v2_seo_expansion,unknown,2026-12-06,published
+便宜梯子推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"低价梯子推荐;学生党便宜梯子;十元以内梯子",P1,high,"低价导流内容密集，需客观拆解入门档位线路局限、倍率陷阱与月付止损方法",v2_seo_expansion,unknown,2026-12-06,published
+梯子哪个好用,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"梯子怎么选好用;现在哪个梯子好用;新手用什么梯子",P0,high,"问答型决策词，适合通过直接结论、形态对比表与 7 天验收清单承接",v2_seo_expansion,unknown,2026-12-06,published
+梯子选择指南,核心机场词,informational,https://tizihelp.top/ladder/recommend/,"梯子选购标准;新手选梯子教程;梯子避坑指南",P1,medium,"系统化选型教程稀缺，按五大硬指标与运营商特性拆解有助于提升长尾覆盖",v2_seo_expansion,unknown,2026-12-06,published
+梯子套餐推荐,核心机场词,commercial,https://tizihelp.top/ladder/recommend/,"机场套餐推荐;月付梯子套餐;不限时梯子套餐",P1,medium,"用户关注不同预算档位、倍率计算、设备并发与月付/按量计费差异",v2_seo_expansion,unknown,2026-12-06,published
+机场推荐哪个好,核心机场词,commercial,https://tizihelp.top/airport/selection-guide/,"机场选哪个比较好;新手机场推荐哪个好;靠谱机场怎么选",P0,high,"决策型高频长尾词，由选型指南页通过场景决策树与核验标准精准承接",v2_seo_expansion,unknown,2026-12-06,published
+机场推荐哪个便宜,核心机场词,commercial,https://tizihelp.top/airport/cheap/,"便宜的机场推荐;低价月付机场哪个好;平价机场避坑",P0,high,"价格敏感型商业词，落地便宜机场专题页重点解析低价超售与倍率成本",v2_seo_expansion,unknown,2026-12-06,published
+稳定机场推荐,核心机场词,commercial,https://tizihelp.top/airport/stable/,"长期稳定机场推荐;办公稳定机场推荐;专线稳定机场",P0,high,"高价值商业词，聚焦专线/多线 BGP 稳定性、运维透明度与抗波动能力",v2_seo_expansion,unknown,2026-12-06,published
+性价比机场推荐,核心机场词,commercial,https://tizihelp.top/airport/value/,"高性价比机场;学生性价比机场推荐;中端中转机场推荐",P0,high,"主流预算人群核心词，通过单价/倍率/晚高峰可用性三维模型给出评估方法",v2_seo_expansion,unknown,2026-12-06,published
+国内机场推荐,核心机场词,commercial,https://tizihelp.top/,"国内能用的机场;国内直连中转机场;中文机场推荐",P0,high,"面向国内网络环境的泛推荐词，首页整合品牌库、线路科普与三网适配导航",v2_seo_expansion,unknown,2026-12-06,published
+好用机场推荐,核心机场词,commercial,https://tizihelp.top/,"好用的机场;2026好用机场推荐;口碑好的机场",P0,high,"泛推荐高流量词，首页以透明核验原则与场景快捷入口承接不同需求用户",v2_seo_expansion,unknown,2026-12-06,published
+机场推荐指南,核心机场词,informational,https://tizihelp.top/airport/selection-guide/,"机场选购手册;机场挑选攻略;新手买机场指南",P1,medium,"信息与决策混合意图，由机场选择指南页系统覆盖从需求定位到月付验收全流程",v2_seo_expansion,unknown,2026-12-06,published
+机场推荐测评,核心机场词,commercial,https://tizihelp.top/reviews/,"机场推荐评测;机场真实测评;机场测速与评测",P0,high,"测评验证型商业词，落地评测中心展示独立评测框架与后续品牌核验档案",v2_seo_expansion,unknown,2026-12-06,published
+中转机场,线路词,commercial,https://tizihelp.top/routes/relay/,"国内中转机场;公网中转机场;中转机场推荐",P0,high,"独立评测站与线路科普文为主，用户关心国内入口带宽与晚高峰丢包率",seed_matrix,unknown,2026-12-06,planned
+BGP机场,线路词,commercial,https://tizihelp.top/routes/bgp/,"多线BGP机场;BGP中转机场;三网BGP入口机场",P0,medium,"SERP 多为线路术语科普与高端机场推荐，解释单线与多线 BGP 差异的文章较受青睐",seed_matrix,unknown,2026-12-06,planned
+直连机场,线路词,commercial,https://tizihelp.top/routes/direct/,"便宜直连机场;直连机场优缺点;直连节点机场",P1,medium,"博客科普与低价机场盘点居多，用户常查询直连是否够用以及晚高峰表现",seed_matrix,unknown,2026-12-06,planned
+IPLC机场,线路词,commercial,https://tizihelp.top/routes/iplc/,"IPLC专线机场;IPLC机场推荐;过境专线机场",P0,high,"高端机场评测与专线对比文竞争激烈，用户关注低延迟、抗干扰与高倍率成本",seed_matrix,unknown,2026-12-06,planned
+IEPL机场,线路词,commercial,https://tizihelp.top/routes/iepl/,"IEPL专线机场;IEPL机场推荐;深港IEPL机场",P0,high,"评测博客与技术向论坛常见，经常与 IPLC 并列对比稳定性与计费倍率",seed_matrix,unknown,2026-12-06,planned
+专线机场,线路词,commercial,https://tizihelp.top/routes/iplc/,"纯专线机场;低延迟专线机场;高端专线机场",P0,high,"SERP 集中在高端机场榜单与评测博客，真假专线辨别是用户核心痛点",seed_matrix,unknown,2026-12-06,planned
+三网优化机场,线路词,commercial,https://tizihelp.top/routes/bgp/,"三网直连优化;电信联通移动优化机场;CN2 GIA机场",P1,medium,"VPS 与机场评测社区高频词，涵盖 CN2 GIA、CUII 9929 与 CMIN2 等运营商路由",seed_matrix,unknown,2026-12-06,planned
+中转线路,线路词,informational,https://tizihelp.top/routes/relay/,"机场中转线路原理;公网中转是什么意思;中转与直连区别",P1,medium,"技术博客与新手科普贴为主，适合配架构流程图清晰解释入口与落地分工",seed_matrix,unknown,2026-12-06,planned
+直连线路,线路词,informational,https://tizihelp.top/routes/direct/,"直连线路是什么意思;直连节点延迟;直连机场适合什么人",P1,low,"SERP 多为零散问答与术语表，系统说明不同运营商直连体验的内容较少",seed_matrix,unknown,2026-12-06,planned
+BGP线路,线路词,informational,https://tizihelp.top/routes/bgp/,"BGP多线原理;BGP入口是什么;BGP中转优势",P1,low,"云计算文档与机场知识库混排，将 BGP 概念映射到日常选节点场景的内容稀缺",seed_matrix,unknown,2026-12-06,planned
+晚高峰稳定机场,线路词,commercial,https://tizihelp.top/airport/stable/,"晚上不卡的机场;20点到23点稳定机场;晚高峰测速机场",P1,medium,"论坛吐槽帖与评测站居多，用户核心诉求是晚间 20:00-23:30 不掉速不丢包",seed_matrix,unknown,2026-12-06,planned
+IPLC和IEPL区别,线路词,informational,https://tizihelp.top/routes/iepl/,"IEPL和IPLC哪个好;专线线路对比;IPLC vs IEPL",P1,medium,"技术百科、运营商资料与机场科普博客占主导，适合用对照表展示二层与一层差异",seed_matrix,unknown,2026-12-06,planned
+中转和专线区别,线路词,informational,https://tizihelp.top/routes/relay/,"公网中转和IEPL区别;中转机场和专线机场怎么选",P1,medium,"新手向科普与对比评测文章常见，重点在于价格、延迟与敏感期抗干扰差异",seed_matrix,unknown,2026-12-06,planned
+深港IEPL专线,线路词,informational,https://tizihelp.top/routes/iepl/,"广港专线;沪日IEPL;深港专线延迟",P2,low,"多出现在机场节点介绍与测速日志中，科普典型入口与落地拓扑有助于长尾覆盖",seed_matrix,unknown,2026-12-06,planned
+隧道中转是什么意思,线路词,informational,https://tizihelp.top/routes/relay/,"加密隧道中转;中转入口转发;机场入口落地",P2,low,"论坛技术帖居多，缺少通俗易懂的图解说明",seed_matrix,unknown,2026-12-06,planned
+CN2 GIA与中转对比,线路词,informational,https://tizihelp.top/routes/bgp/,"CN2线路机场;三网优化线路对比;电信友好机场",P2,low,"VPS 玩家博客与网络优化文章为主，适合承接电信用户选线疑问",seed_matrix,unknown,2026-12-06,planned
+原生IP机场,IP词,commercial,https://tizihelp.top/ip/native/,"原生IP节点机场;解锁流媒体原生IP;原生IP梯子",P0,medium,"评测博客与流媒体解锁科普站占主流，用户关注地区识别准确度与风控率",seed_matrix,unknown,2026-12-06,planned
+家宽IP机场,IP词,commercial,https://tizihelp.top/ip/home/,"家庭宽带IP机场;台湾家宽IP;美国家宽IP节点",P0,medium,"跨境电商、流媒体与 AI 用户关注度高，SERP 中代理商广告与科普文并存",seed_matrix,unknown,2026-12-06,planned
+住宅IP机场,IP词,commercial,https://tizihelp.top/ip/residential/,"双ISP住宅IP;静态住宅IP机场;低风控住宅IP",P0,high,"商业代理商（住宅代理）与机场评测混排，需明确区分共享机场住宅落地与独享住宅代理",seed_matrix,unknown,2026-12-06,planned
+静态IP机场,IP词,commercial,https://tizihelp.top/ip/residential/,"固定IP机场;独享静态IP;固定落地IP梯子",P1,medium,"跨境运营与远程办公类内容较多，需说明共享静态落地与独享静态 IP 的风控边界",seed_matrix,unknown,2026-12-06,planned
+原生IP与住宅IP区别,IP词,informational,https://tizihelp.top/ip/native/,"原生IP和家宽IP区别;原生IP是不是住宅IP;IP属性科普",P1,medium,"科普博客与跨境教程站较多，但概念常被混淆，清晰定义 Whois/ASN 与使用场景有优势",seed_matrix,unknown,2026-12-06,planned
+家宽IP与机房IP区别,IP词,informational,https://tizihelp.top/ip/home/,"ISP IP与IDC IP区别;机房IP为什么容易风控;ASN类型查询",P1,medium,"跨境与网络技术文章常见，适合讲解 ASN 类型（ISP vs Hosting）及检测方式",seed_matrix,unknown,2026-12-06,planned
+原生IP是什么意思,IP词,informational,https://tizihelp.top/ip/native/,"原生IP和广播IP区别;怎么检测原生IP",P1,low,"VPS 教程与 IP 检测工具文章占主导，新手搜索意图清晰",seed_matrix,unknown,2026-12-06,planned
+广播IP和原生IP对比,IP词,informational,https://tizihelp.top/ip/native/,"广播IP会影响什么;广播IP解锁流媒体吗",P2,low,"技术论坛与博客零散解释为主，适合纳入原生 IP 专题页深化覆盖",seed_matrix,unknown,2026-12-06,planned
+双ISP住宅IP是什么,IP词,informational,https://tizihelp.top/ip/residential/,"双ISP属性;住宅IP检测;纯净度IP",P1,medium,"跨境电商与 TikTok/AI 运营文章高频出现，商业意图强且科普需求大",seed_matrix,unknown,2026-12-06,planned
+IP纯净度怎么看,IP词,informational,https://tizihelp.top/ip/residential/,"IP欺诈值检测;机场IP风控查询;Scamalytics检测",P1,low,"工具推荐帖与排障文为主，用户希望判断节点为何频繁触发验证码",seed_matrix,unknown,2026-12-06,planned
+家宽IP适合什么场景,IP词,informational,https://tizihelp.top/ip/home/,"家宽IP延迟高吗;家宽IP看奈飞;家宽IP用AI",P2,low,"问答社区与博客经验帖为主，需客观说明家宽上行带宽与晚高峰波动特性",seed_matrix,unknown,2026-12-06,planned
+共享IP和独享IP区别,IP词,informational,https://tizihelp.top/ip/residential/,"机场共享IP风险;独享落地IP怎么选;多人共用IP验证码",P2,low,"跨境与安全类教程较多，适合帮助普通用户理解机场共享落地的局限",seed_matrix,unknown,2026-12-06,planned
+SS机场,协议词,commercial,https://tizihelp.top/protocol/ss/,"Shadowsocks机场;SS协议机场推荐;SS-2022机场",P0,high,"老牌博客与评测站较多，目前主流机场普遍采用 Shadowsocks AEAD/2022 配合专线或中转",seed_matrix,unknown,2026-12-06,planned
+SSR机场,协议词,commercial,https://tizihelp.top/protocol/ssr/,"ShadowsocksR机场;SSR节点还能用吗;SSR替代协议",P1,medium,"SERP 存在大量过时历史文章，明确提示 SSR 已停更并引导迁移更具用户价值",seed_matrix,unknown,2026-12-06,planned
+V2Ray机场,协议词,commercial,https://tizihelp.top/protocol/v2ray/,"VMess机场;VLESS机场;V2Ray订阅机场",P0,high,"独立评测站、GitHub 列表与客户端教程页高度竞争，用户常将 V2Ray 与 VMess/VLESS 混称",seed_matrix,unknown,2026-12-06,planned
+Trojan机场,协议词,commercial,https://tizihelp.top/protocol/trojan/,"Trojan协议机场;Trojan节点推荐;TLS伪装机场",P0,high,"评测博客与协议对比文常见，强调标准 TLS 握手与高兼容度",seed_matrix,unknown,2026-12-06,planned
+sing-box机场,协议词,commercial,https://tizihelp.top/protocol/sing-box/,"支持sing-box订阅的机场;Hysteria2机场;TUIC机场",P1,medium,"新协议玩家与开源文档占主流，商业评测站覆盖相对较新，竞争适中",seed_matrix,unknown,2026-12-06,planned
+SS协议,协议词,informational,https://tizihelp.top/protocol/ss/,"Shadowsocks协议原理;SS加密方式;AEAD-2022",P1,medium,"官方文档、维基与技术博客为主，适合补充客户端支持矩阵",seed_matrix,unknown,2026-12-06,planned
+SSR协议,协议词,informational,https://tizihelp.top/protocol/ssr/,"ShadowsocksR协议介绍;SSR为什么淘汰;SSR和SS区别",P1,low,"历史教程居多，解释协议停滞原因与安全替代方案符合当前检索需求",seed_matrix,unknown,2026-12-06,planned
+V2Ray协议,协议词,informational,https://tizihelp.top/protocol/v2ray/,"VMess和VLESS区别;Xray Reality协议;V2Ray工作原理",P1,medium,"GitHub Wiki、技术博客与视频教程并存，清晰区分内核（V2Ray/Xray）与协议（VMess/VLESS）是关键",seed_matrix,unknown,2026-12-06,planned
+Trojan协议,协议词,informational,https://tizihelp.top/protocol/trojan/,"Trojan协议原理;Trojan优缺点;Trojan和V2Ray区别",P1,medium,"技术科普文章与对比帖为主，用户关注抗特征识别能力与客户端支持",seed_matrix,unknown,2026-12-06,planned
+机场协议比较,协议词,informational,https://tizihelp.top/protocol/compare/,"SS V2Ray Trojan对比;主流代理协议对比;哪个协议更稳定",P0,medium,"SERP 多为几年前的旧文，未纳入 VLESS Reality、Hysteria2 与 sing-box，新对比页机会大",seed_matrix,unknown,2026-12-06,planned
+VLESS和VMess区别,协议词,informational,https://tizihelp.top/protocol/v2ray/,"VMess需要时间同步吗;VLESS Reality优势",P1,medium,"技术社区（V2EX/GitHub）与博客教程占主导，排障关联度高",seed_matrix,unknown,2026-12-06,planned
+Hysteria2协议,协议词,informational,https://tizihelp.top/protocol/sing-box/,"Hysteria2机场节点;QUIC代理协议;Hysteria2防QoS",P1,medium,"开源文档与新锐技术博客为主，移动端与弱网环境关注度上升",seed_matrix,unknown,2026-12-06,planned
+Trojan和SS哪个好,协议词,informational,https://tizihelp.top/protocol/compare/,"Trojan和Shadowsocks对比;专线用SS还是Trojan",P1,low,"论坛问答与博客对比文为主，适合结合中转/专线场景客观解答",seed_matrix,unknown,2026-12-06,planned
+sing-box支持哪些协议,协议词,informational,https://tizihelp.top/protocol/sing-box/,"sing-box协议列表;sing-box与Mihomo对比",P2,low,"以英文官方文档和零散中文配置教程为主，中文结构化总结较少",seed_matrix,unknown,2026-12-06,planned
+Clash机场,Clash词,commercial,https://tizihelp.top/clients/clash/,"支持Clash订阅的机场;Clash节点机场推荐;Clash通用机场",P0,high,"Bing/Google 中文结果竞争激烈，评测站与教程站占据首页，需结合客户端迁移说明建立信任",seed_matrix,unknown,2026-12-06,planned
+Clash订阅,Clash词,informational,https://tizihelp.top/subscription/clash/,"Clash订阅链接怎么用;Clash订阅转换;Clash配置文件",P0,high,"教程博客、GitHub 文档与机场帮助中心占主导，实操步骤清晰度决定停留时长",seed_matrix,unknown,2026-12-06,planned
+Clash客户端,Clash词,navigational,https://tizihelp.top/clients/clash/,"Clash客户端下载;Clash替代客户端;Clash系软件汇总",P0,high,"因原版 Clash 归档，SERP 充斥仿冒下载站，提供官方开源渠道与替代矩阵极其重要",seed_matrix,unknown,2026-12-06,planned
+Clash Verge机场,Clash词,commercial,https://tizihelp.top/clients/clash-verge/,"Clash Verge支持什么机场;Clash Verge节点推荐",P1,medium,"博客教程与评测页为主，实际任何标准 Clash/Mihomo 订阅均可通用",seed_matrix,unknown,2026-12-06,planned
+Clash Meta机场,Clash词,commercial,https://tizihelp.top/clients/clash-meta/,"Mihomo机场订阅;支持Clash Meta的机场",P1,medium,"技术博客与新协议机场介绍较多，重点在于支持 VLESS/Hysteria2 订阅下发",seed_matrix,unknown,2026-12-06,planned
+Clash for Windows机场,Clash词,informational,https://tizihelp.top/clients/clash-for-windows/,"CFW机场兼容;Clash for Windows还能用吗;CFW替代方案",P1,medium,"历史高搜索词，SERP 仍有大量旧教程，提供安全迁移至 Clash Verge Rev 指南是核心价值",seed_matrix,unknown,2026-12-06,planned
+Clash Verge Rev,Clash词,navigational,https://tizihelp.top/clients/clash-verge/,"Clash Verge Rev教程;Clash Verge Rev安装配置;Clash Verge中文设置",P0,high,"GitHub Releases、官方文档与独立教程站为主，桌面端主流替代品搜索需求持续增长",seed_matrix,unknown,2026-12-06,planned
+Mihomo机场,Clash词,commercial,https://tizihelp.top/clients/clash-meta/,"Mihomo内核订阅;Mihomo客户端教程;Clash.Meta改名Mihomo",P1,medium,"开源社区与技术博客占主流，许多新手不清楚 Clash.Meta 已更名为 Mihomo",seed_matrix,unknown,2026-12-06,planned
+Clash订阅教程,Clash词,informational,https://tizihelp.top/subscription/clash/,"Clash导入订阅步骤;Clash自动更新订阅;Clash规则分流教程",P0,high,"YouTube 视频与图文博客密集，带排障入口与清晰步骤的文档更易留存",seed_matrix,unknown,2026-12-06,planned
+Clash规则模式和全局模式区别,Clash词,informational,https://tizihelp.top/clients/clash/,"Rule模式是什么;Global和Direct区别;Clash分流模式",P1,medium,"新手高频疑问，SERP 以短篇博客和问答帖为主",seed_matrix,unknown,2026-12-06,planned
+Clash Verge Rev怎么切换内核,Clash词,informational,https://tizihelp.top/clients/clash-verge/,"Clash Verge Mihomo内核;Clash Verge Alpha内核",P2,low,"GitHub Issues 与技术博客为主，适合作为客户端进阶配置节段",seed_matrix,unknown,2026-12-06,planned
+Clash订阅转换安全吗,Clash词,informational,https://tizihelp.top/subscription/clash/,"第三方订阅转换风险;Subconverter安全提示;机场原生Clash订阅",P1,low,"论坛安全讨论帖较多，提醒勿将付费订阅随意粘贴至未知公共后端具有高信任价值",seed_matrix,unknown,2026-12-06,planned
+Clash覆写配置教程,Clash词,informational,https://tizihelp.top/clients/clash-meta/,"Clash Verge全局扩展脚本;Clash自定义分流规则",P2,low,"开发者博客与 GitHub Gist 居多，进阶用户粘性高",seed_matrix,unknown,2026-12-06,planned
+Clash for Windows停更替代,Clash词,informational,https://tizihelp.top/clients/clash-for-windows/,"CFW删库后用什么;Clash停更后替代软件",P1,medium,"2023 年底后持续存在长尾检索，对比 Clash Verge Rev 与 V2RayN 可直接解决选型",seed_matrix,unknown,2026-12-06,planned
+Clash FakeIP是什么意思,Clash词,informational,https://tizihelp.top/help/dns/,"FakeIP和Redir-Host区别;Clash DNS模式设置",P1,medium,"技术向博客与官方 Wiki 为主，常与 DNS 解析故障排查强关联",seed_matrix,unknown,2026-12-06,planned
+小火箭机场,iOS词,commercial,https://tizihelp.top/clients/shadowrocket/,"Shadowrocket机场推荐;苹果小火箭梯子;iPhone小火箭机场",P0,high,"Bing/Google 中文结果以评测博客、iOS 教程站与 YouTube 视频为主，新手占比极高",seed_matrix,unknown,2026-12-06,planned
+Shadowrocket机场,iOS词,commercial,https://tizihelp.top/clients/shadowrocket/,"Shadowrocket节点机场;支持小火箭的机场",P0,high,"与“小火箭机场”高度重合，独立评测站和软件教程站竞争激烈",seed_matrix,unknown,2026-12-06,planned
+Quantumult X机场,iOS词,commercial,https://tizihelp.top/clients/quantumult-x/,"圈X机场;QX支持什么订阅;Quantumult X配置教程",P1,medium,"进阶 iOS 玩家博客、GitHub 规则仓库与视频教程为主",seed_matrix,unknown,2026-12-06,planned
+Stash机场,iOS词,commercial,https://tizihelp.top/clients/stash/,"Stash iOS机场;支持Clash订阅的iOS客户端;Stash节点",P1,medium,"Stash 官方文档与苹果生态评测博客为主，主打跨平台复用 Clash YAML 配置",seed_matrix,unknown,2026-12-06,planned
+iPhone机场客户端,iOS词,navigational,https://tizihelp.top/platform/ios/,"苹果手机梯子软件;iPhone代理客户端推荐;iOS科学上网软件",P0,high,"SERP 充斥美区账号教程与软件盘点，清晰对比小火箭、Stash 与 QX 更有转化力",seed_matrix,unknown,2026-12-06,planned
+iOS机场客户端,iOS词,navigational,https://tizihelp.top/platform/ios/,"iOS代理工具对比;iPad机场客户端;苹果端客户端推荐",P0,high,"独立教程博客与 App Store 应用评测文章占主导",seed_matrix,unknown,2026-12-06,planned
+Shadowrocket订阅教程,iOS词,informational,https://tizihelp.top/subscription/shadowrocket/,"小火箭导入订阅步骤;Shadowrocket添加节点;小火箭扫码导入",P0,high,"图文教程与 YouTube 演示视频密集，分步排查权限与规则更新是差异化亮点",seed_matrix,unknown,2026-12-06,planned
+小火箭订阅失败,iOS词,troubleshooting,https://tizihelp.top/help/subscription/,"Shadowrocket订阅更新失败;小火箭添加订阅超时;小火箭无法解析订阅",P0,medium,"问答社区、贴吧/Reddit 与帮助中心文章常见，排查网络环境与订阅格式即可快速定位",seed_matrix,unknown,2026-12-06,planned
+Shadowrocket怎么设置分流规则,iOS词,informational,https://tizihelp.top/clients/shadowrocket/,"小火箭全局路由配置;Shadowrocket规则文件;小火箭直连国内",P1,medium,"教程站与 GitHub 规则项目为主，用户常因误选代理模式导致国内 App 变慢",seed_matrix,unknown,2026-12-06,planned
+小火箭和Stash哪个好,iOS词,commercial,https://tizihelp.top/platform/ios/,"Shadowrocket和Stash对比;iOS买小火箭还是Stash",P1,medium,"iOS 选型对比博客与论坛讨论帖居多，按上手难度与价格对比最实用",seed_matrix,unknown,2026-12-06,planned
+小火箭和Quantumult X区别,iOS词,commercial,https://tizihelp.top/clients/quantumult-x/,"Shadowrocket vs QX;圈X和小火箭怎么选",P1,medium,"苹果玩机博客与问答帖常见，重点在于日常简单使用 vs 精细分流与重写脚本",seed_matrix,unknown,2026-12-06,planned
+iOS怎么下载Shadowrocket,iOS词,informational,https://tizihelp.top/platform/ios/,"美区App Store下载小火箭;外区Apple ID购买指南",P1,high,"教程站与视频密集，需合规提示使用正规个人外区账号、避免使用来源不明的共享账号导致锁机",seed_matrix,unknown,2026-12-06,planned
+Shadowrocket连通性测试怎么看,iOS词,informational,https://tizihelp.top/help/timeout/,"小火箭延迟测试TCP和CONNECT区别;小火箭测速超时",P2,low,"零散问答与博客技巧贴为主，解释 URL Test 与 Ping 的区别很有帮助",seed_matrix,unknown,2026-12-06,planned
+Stash覆写和规则集教程,iOS词,informational,https://tizihelp.top/subscription/stash/,"Stash订阅导入;Stash规则覆写;Stash iOS使用指南",P1,low,"Stash 官方文档偏简略，中文分步教程竞争度较低",seed_matrix,unknown,2026-12-06,planned
+Windows机场,Windows词,commercial,https://tizihelp.top/platform/windows/,"电脑机场推荐;Windows梯子推荐;Win11机场客户端",P0,high,"Bing 中文（Edge 默认引擎）高频搜索词，结果以独立教程站与评测博客为主",seed_matrix,unknown,2026-12-06,planned
+机场Windows客户端,Windows词,navigational,https://tizihelp.top/platform/windows/,"Windows代理软件推荐;电脑端机场客户端对比;Win10梯子客户端",P0,high,"Edge/Bing 搜索占比高，SERP 混杂仿冒下载站，提供官方开源选型对照表价值高",seed_matrix,unknown,2026-12-06,planned
+V2RayN机场,Windows词,commercial,https://tizihelp.top/clients/v2rayn/,"支持V2RayN的机场;V2RayN订阅机场推荐;Windows V2RayN节点",P0,high,"老牌教程站与评测站占主导，V2RayN 兼容多种订阅与多内核",seed_matrix,unknown,2026-12-06,planned
+Clash Verge Windows,Windows词,navigational,https://tizihelp.top/clients/clash-verge/,"Clash Verge Rev Windows安装;Win11 Clash Verge教程",P0,medium,"GitHub 项目页与近期独立博客为主，承接原 CFW 迁移流量效果显著",seed_matrix,unknown,2026-12-06,planned
+Clash for Windows下载与迁移,Windows词,informational,https://tizihelp.top/clients/clash-for-windows/,"Clash for Windows官网;CFW汉化版安全吗;CFW迁移Clash Verge",P1,medium,"SERP 存在较多非官方打包站，强调安全风险与平滑迁移路径尤为关键",seed_matrix,unknown,2026-12-06,planned
+Windows机场客户端教程,Windows词,informational,https://tizihelp.top/platform/windows/,"电脑梯子安装配置教程;Windows科学上网新手教程",P0,high,"图文与视频教程竞争大，结合 Edge 代理与防误报排查能提升实用性",seed_matrix,unknown,2026-12-06,planned
+V2RayN和Clash Verge哪个好,Windows词,informational,https://tizihelp.top/platform/windows/,"Windows用V2RayN还是Clash;桌面端代理客户端对比",P1,medium,"论坛讨论与对比博客为主，适合从新手易用性、规则生态与多内核排障维度比较",seed_matrix,unknown,2026-12-06,planned
+Windows系统代理打不开网页,Windows词,troubleshooting,https://tizihelp.top/help/system-proxy/,"Win11开启代理无法上网;Edge浏览器提示代理服务器拒绝连接",P1,medium,"Bing 问答与 CSDN/知乎排障帖密集，端口残留与杀软拦截是高频根因",seed_matrix,unknown,2026-12-06,planned
+Windows Clash Verge TUN模式安装服务,Windows词,troubleshooting,https://tizihelp.top/help/tun/,"Clash Verge服务模式开启失败;Windows TUN虚拟网卡权限",P1,medium,"GitHub Issues 与技术博客高频排障词，需要给出服务模式安装与管理员权限步骤",seed_matrix,unknown,2026-12-06,planned
+V2RayN怎么更新内核,Windows词,informational,https://tizihelp.top/clients/v2rayn/,"V2RayN切换sing-box内核;V2RayN Xray内核更新",P2,low,"开发者与进阶用户常见需求，中文图文指引相对分散",seed_matrix,unknown,2026-12-06,planned
+Windows Defender误报代理客户端,Windows词,troubleshooting,https://tizihelp.top/platform/windows/,"Clash Verge被杀毒软件拦截;V2RayN添加白名单",P2,low,"新手常见安装障碍，提示校验官方 SHA256 后再放行体现专业与安全",seed_matrix,unknown,2026-12-06,planned
+Windows终端走代理设置,Windows词,informational,https://tizihelp.top/help/tun/,"PowerShell设置http_proxy;Git走Clash代理;CMD终端代理",P1,medium,"CSDN、博客园与开发者文档密集，对比环境变量配置与 TUN 全局接管非常实用",seed_matrix,unknown,2026-12-06,planned
+Mac机场,Mac词,commercial,https://tizihelp.top/platform/mac/,"MacBook机场推荐;苹果电脑梯子;macOS机场推荐",P0,medium,"独立评测站与 Mac 软件博客占主流，用户多为开发者与办公群体，偏重稳定性",seed_matrix,unknown,2026-12-06,planned
+机场Mac客户端,Mac词,navigational,https://tizihelp.top/platform/mac/,"macOS代理客户端推荐;Mac好用的Clash客户端;M芯片代理软件",P0,medium,"SERP 涵盖 Clash Verge Rev、Stash、Surge、ClashX 等，需明确标注停更与活跃状态",seed_matrix,unknown,2026-12-06,planned
+macOS客户端教程,Mac词,informational,https://tizihelp.top/platform/mac/,"Mac安装Clash Verge教程;苹果电脑配置机场订阅",P1,medium,"教程博客与 YouTube 演示为主，需覆盖 Apple Silicon (ARM64) 与 Intel 版本选择",seed_matrix,unknown,2026-12-06,planned
+Mac客户端比较,Mac词,informational,https://tizihelp.top/platform/mac/,"Clash Verge和Stash Mac对比;Mac用免费还是付费客户端",P1,medium,"技术博客与 V2EX 讨论帖为主，按免费开源与商业生态分层对比最清晰",seed_matrix,unknown,2026-12-06,planned
+Mac Clash Verge安装提示已损坏,Mac词,troubleshooting,https://tizihelp.top/platform/mac/,"macOS无法验证开发者;xattr隔离属性清除;Mac安装开源客户端报错",P1,medium,"GitHub Issues 与 Mac 教程站高频排障词，标准解决方案清晰明确",seed_matrix,unknown,2026-12-06,planned
+Mac终端不走代理怎么办,Mac词,troubleshooting,https://tizihelp.top/help/tun/,"macOS zsh代理配置;Mac git curl走Clash;Mac开启TUN模式",P1,medium,"开发者博客与 StackOverflow/知乎帖子密集，结合 TUN 模式与终端导出命令解答效果佳",seed_matrix,unknown,2026-12-06,planned
+Mac M1 M2 M3 M4芯片Clash客户端,Mac词,navigational,https://tizihelp.top/platform/mac/,"Apple Silicon代理软件;ARM64版Clash Verge;Mac原生客户端",P2,low,"长尾检索词，明确区分 aarch64 与 x64 安装包可避免转译性能损耗",seed_matrix,unknown,2026-12-06,planned
+Stash Mac客户端教程,Mac词,informational,https://tizihelp.top/clients/stash/,"Stash macOS配置;Stash iCloud同步配置",P2,low,"苹果全家桶用户关注度高，中文完整配置文档竞争较低",seed_matrix,unknown,2026-12-06,planned
+ClashX停更后Mac用什么,Mac词,informational,https://tizihelp.top/platform/mac/,"ClashX Pro替代品;Mac端Mihomo客户端",P1,medium,"历史用户迁移搜索词，推荐 Clash Verge Rev / Stash / sing-box 承接精准",seed_matrix,unknown,2026-12-06,planned
+Mac代理导致本地DNS解析异常,Mac词,troubleshooting,https://tizihelp.top/help/dns/,"macOS刷新DNS缓存;dscacheutil清理DNS;Mac关闭代理后无法上网",P2,low,"开发者排障笔记为主，补充清理系统代理残留与 DNS 缓存命令很实用",seed_matrix,unknown,2026-12-06,planned
+Android机场,Android词,commercial,https://tizihelp.top/platform/android/,"安卓手机机场推荐;Android梯子推荐;华为小米可用机场",P0,high,"评测博客、导航站与视频教程密集，安卓端安装开源 APK 门槛低于 iOS",seed_matrix,unknown,2026-12-06,planned
+安卓机场,Android词,commercial,https://tizihelp.top/platform/android/,"安卓好用机场;安卓稳定梯子;手机机场推荐",P0,high,"中文高频口语词，SERP 以独立评测站和机场推广页为主",seed_matrix,unknown,2026-12-06,planned
+机场安卓客户端,Android词,navigational,https://tizihelp.top/platform/android/,"Android代理软件推荐;安卓梯子客户端有哪些;开源安卓代理App",P0,high,"软件盘点与 GitHub 搬运站居多，强调从官方 GitHub Releases 获取 APK 更安全",seed_matrix,unknown,2026-12-06,planned
+v2rayNG机场,Android词,commercial,https://tizihelp.top/clients/v2rayng/,"支持v2rayNG的机场;v2rayNG订阅节点;安卓v2rayNG推荐",P0,high,"安卓端装机量最高的客户端之一，评测站与教程站均重点覆盖",seed_matrix,unknown,2026-12-06,planned
+Android客户端教程,Android词,informational,https://tizihelp.top/platform/android/,"安卓配置机场教程;Android安装v2rayNG与Clash Meta",P1,medium,"图文博客与 YouTube 视频为主，需覆盖分应用代理与后台保活设置",seed_matrix,unknown,2026-12-06,planned
+安卓订阅配置,Android词,informational,https://tizihelp.top/subscription/v2rayng/,"安卓导入机场订阅;v2rayNG添加订阅链接;手机订阅更新",P1,medium,"机场帮助文档与教程博客常见，步骤直观且适合配合截图/清单",seed_matrix,unknown,2026-12-06,planned
+Clash Meta for Android教程,Android词,informational,https://tizihelp.top/clients/clash-meta/,"CMFA配置教程;安卓Clash导入订阅;Mihomo安卓端",P1,medium,"GitHub 项目页与博客教程为主，适合习惯 Clash 规则分流的安卓用户",seed_matrix,unknown,2026-12-06,planned
+v2rayNG和Clash安卓哪个好,Android词,informational,https://tizihelp.top/platform/android/,"安卓用v2rayNG还是Clash Meta;Android代理软件耗电对比",P1,medium,"论坛讨论与对比博客居多，轻量省电（v2rayNG）vs 精细分流（CMFA）是核心区别",seed_matrix,unknown,2026-12-06,planned
+安卓锁屏后代理断开怎么办,Android词,troubleshooting,https://tizihelp.top/platform/android/,"v2rayNG后台被杀;小米华为OPPO后台保活;Android省电限制VPN",P1,low,"问答社区与玩机论坛高频问题，国产定制 ROM 电池优化策略是常见诱因",seed_matrix,unknown,2026-12-06,planned
+sing-box安卓客户端SFA教程,Android词,informational,https://tizihelp.top/clients/sing-box/,"sing-box for Android配置;SFA导入订阅",P2,low,"以英文官方文档为主，中文实操教程少，适合提前布局新协议生态",seed_matrix,unknown,2026-12-06,planned
+安卓分应用代理怎么设置,Android词,informational,https://tizihelp.top/platform/android/,"v2rayNG绕过国内App;Android白名单分应用代理",P2,low,"零散博客技巧帖为主，解决国内银行/支付 App 走代理异常的实用场景",seed_matrix,unknown,2026-12-06,planned
+Linux机场,Linux词,commercial,https://tizihelp.top/platform/linux/,"Linux可用机场;Ubuntu机场推荐;服务器机场订阅",P1,low,"开发者论坛（V2EX/Linux.do）与技术博客为主，商业推广竞争远低于 Windows/iOS",seed_matrix,unknown,2026-12-06,planned
+Linux机场客户端,Linux词,navigational,https://tizihelp.top/platform/linux/,"Ubuntu代理客户端;Linux桌面Clash;Linux命令行代理客户端",P1,medium,"GitHub 项目页与运维博客占主流，区分桌面 GUI 与无桌面 CLI/systemd 场景很清晰",seed_matrix,unknown,2026-12-06,planned
+Linux代理客户端,Linux词,navigational,https://tizihelp.top/platform/linux/,"Linux科学上网软件;Debian代理工具;Arch Linux代理客户端",P1,medium,"技术社区与个人运维博客居多，覆盖 Clash Verge Rev、sing-box 与 Mihomo",seed_matrix,unknown,2026-12-06,planned
+sing-box Linux,Linux词,informational,https://tizihelp.top/clients/sing-box/,"Linux安装sing-box;sing-box systemd服务;sing-box TUN Linux",P1,medium,"官方文档与博客部署笔记为主，是 Linux 服务器与软路由的高增长技术词",seed_matrix,unknown,2026-12-06,planned
+Linux配置教程,Linux词,informational,https://tizihelp.top/platform/linux/,"Ubuntu配置Clash Verge;Linux配置Mihomo守护进程;Linux环境变量代理",P1,medium,"博客园、CSDN 与个人技术站为主，完整串联安装、订阅更新、TUN 与开机自启的内容较少",seed_matrix,unknown,2026-12-06,planned
+liunx机场客户端,Linux词,spelling_variant,https://tizihelp.top/platform/linux/,"Linux机场客户端;Ubuntu机场客户端;Linux代理客户端",P2,low,"常见中文输入拼写变体（liunx -> Linux），SERP 多由搜索引擎自动纠错至 Linux 客户端页面；正文中统一使用规范拼写 Linux",spelling_variant,unknown,2026-12-06,planned
+Ubuntu安装Clash Verge Rev,Linux词,informational,https://tizihelp.top/clients/clash-verge/,"Linux deb安装Clash Verge;AppImage运行Clash Verge",P2,low,"技术博客与 GitHub 讨论帖为主，适合补充桌面端依赖与托盘权限说明",seed_matrix,unknown,2026-12-06,planned
+Linux Mihomo systemd配置,Linux词,informational,https://tizihelp.top/platform/linux/,"Linux后台运行Mihomo;Clash Meta Linux无桌面部署",P2,low,"运维博客与 Gist 片段为主，无桌面服务器开发者高频需求",seed_matrix,unknown,2026-12-06,planned
+Linux systemd-resolved DNS冲突,Linux词,troubleshooting,https://tizihelp.top/help/dns/,"Ubuntu FakeIP解析失败;Linux TUN模式DNS设置",P2,low,"GitHub Issues 与 Linux 社区排障帖常见，解决 53 端口占用与解析回环",seed_matrix,unknown,2026-12-06,planned
+Linux Shell http_proxy不生效,Linux词,troubleshooting,https://tizihelp.top/help/system-proxy/,"Linux终端代理设置;ALL_PROXY socks5h;curl不走代理",P2,low,"开发者问答与运维笔记密集，适合解释环境变量大小写与 socks5h 远程解析",seed_matrix,unknown,2026-12-06,planned
+Clash Verge 如何导入订阅,问题解决词,troubleshooting,https://tizihelp.top/subscription/clash/,"Clash Verge添加订阅链接;Clash Verge导入配置步骤",P0,medium,"新手高频实操搜索词，SERP 以博客教程和视频为主，分步图文与常见报错对照更易获客",seed_matrix,unknown,2026-12-06,planned
+Clash Verge 订阅失败,问题解决词,troubleshooting,https://tizihelp.top/help/subscription/,"Clash Verge更新订阅报错;Clash Verge拉取配置超时;使用系统代理更新订阅",P0,medium,"GitHub Issues 与论坛求助帖密集，勾选或取消“使用系统代理”及检查订阅格式是核心排查点",seed_matrix,unknown,2026-12-06,planned
+Clash 无法连接怎么办,问题解决词,troubleshooting,https://tizihelp.top/help/connection/,"Clash连上没网;Clash开启后打不开网页;Clash节点连不上",P0,high,"Bing/Google 中文高需求排障词，结果多为碎片化问答，缺少结构化排查树",seed_matrix,unknown,2026-12-06,planned
+Shadowrocket 怎么添加订阅,问题解决词,troubleshooting,https://tizihelp.top/subscription/shadowrocket/,"小火箭导入订阅链接;iPhone小火箭添加订阅教程",P0,high,"新手教程博客与短视频居多，分清 Subscribe 类型与复制完整链接即可避免大部分失败",seed_matrix,unknown,2026-12-06,planned
+小火箭订阅更新失败,问题解决词,troubleshooting,https://tizihelp.top/help/subscription/,"Shadowrocket更新订阅报错;小火箭拉取节点失败",P0,medium,"问答社区与机场工单高频问题，多与本地运营商阻断订阅域名或 UA 校验有关",seed_matrix,unknown,2026-12-06,planned
+V2RayN 怎么使用机场订阅,问题解决词,troubleshooting,https://tizihelp.top/subscription/v2rayn/,"V2RayN导入订阅分组;V2RayN更新订阅步骤;V2RayN启用系统代理",P0,medium,"Windows 老牌工具高频入门词，博客教程存在版本过时问题，需同步新版 V2RayN 界面逻辑",seed_matrix,unknown,2026-12-06,planned
+v2rayNG 怎么配置,问题解决词,troubleshooting,https://tizihelp.top/subscription/v2rayng/,"v2rayNG导入订阅教程;v2rayNG路由设置;v2rayNG真连接测试",P0,medium,"安卓端新手高频搜索词，SERP 多为简短搬运文，系统配置与排障联动更稀缺",seed_matrix,unknown,2026-12-06,planned
+Stash 订阅教程,问题解决词,troubleshooting,https://tizihelp.top/subscription/stash/,"Stash怎么导入机场订阅;Stash更新配置;Stash规则选择",P1,low,"中文图文教程竞争较小，官方帮助页偏英文或简略",seed_matrix,unknown,2026-12-06,planned
+机场节点连接失败,问题解决词,troubleshooting,https://tizihelp.top/help/connection/,"所有节点都连不上;机场节点突然不能用;节点无法握手",P0,medium,"多为论坛求助与零散问答，按系统时间、套餐有效期、订阅重置与入口状态分层排查效率高",seed_matrix,unknown,2026-12-06,planned
+机场订阅更新失败,问题解决词,troubleshooting,https://tizihelp.top/help/subscription/,"订阅链接打不开;机场订阅拉取失败;订阅域名被墙怎么办",P0,medium,"机场帮助文档与问答帖常见，涵盖备用订阅域名、客户端 UA 与本地代理环路排查",seed_matrix,unknown,2026-12-06,planned
+机场节点超时,问题解决词,troubleshooting,https://tizihelp.top/help/timeout/,"Clash节点全部Timeout;小火箭测速超时;v2rayNG返回-1",P0,medium,"极高频的排障搜索词，很多用户误将测速超时等同于节点失效，需区分探测协议与真连接",seed_matrix,unknown,2026-12-06,planned
+机场延迟高怎么办,问题解决词,troubleshooting,https://tizihelp.top/help/latency/,"梯子延迟很高;晚高峰延迟飙升优化;节点ping高网页慢",P0,medium,"教程博客与问答为主，需区分物理路由绕路、本地 Wi-Fi 干扰与晚高峰出口拥堵",seed_matrix,unknown,2026-12-06,planned
+机场 DNS 问题,问题解决词,troubleshooting,https://tizihelp.top/help/dns/,"代理DNS污染;开启代理后部分网站打不开;DNS_PROBE_FINISHED_NXDOMAIN",P0,medium,"技术博客与 GitHub Issues 密集，涉及 FakeIP、浏览器安全 DNS (DoH) 冲突与系统缓存",seed_matrix,unknown,2026-12-06,planned
+TUN 模式是什么,问题解决词,informational,https://tizihelp.top/help/tun/,"Clash TUN模式原理;虚拟网卡代理模式;什么时候开TUN模式",P0,medium,"科普博客与官方文档常见，清晰说明三层虚拟网卡与权限要求能直接解答新手困惑",seed_matrix,unknown,2026-12-06,planned
+系统代理是什么,问题解决词,informational,https://tizihelp.top/help/system-proxy/,"Windows系统代理原理;HTTP SOCKS本地代理端口;关闭软件后无法上网",P0,medium,"新手基础科普词，关联端口冲突与异常退出后残留代理设置导致断网的经典故障",seed_matrix,unknown,2026-12-06,planned
+系统代理和 TUN 区别,问题解决词,informational,https://tizihelp.top/help/tun/,"系统代理和TUN模式哪个好;系统代理和TUN可以同时开吗",P0,medium,"Bing/Google 高频对比词，用适用程序、UDP/ICMP 支持与资源占用对照表最直观",seed_matrix,unknown,2026-12-06,planned
+机场订阅无法使用,问题解决词,troubleshooting,https://tizihelp.top/help/subscription/,"订阅导入后没有节点;订阅提示格式错误;Base64和YAML订阅区别",P1,medium,"新手常见困惑，客户端不匹配订阅格式（如把纯 Clash YAML 导入旧版 v2rayNG）是主因",seed_matrix,unknown,2026-12-06,planned
+机场流量怎么算,问题解决词,informational,https://tizihelp.top/faq/,"机场上下行流量都算吗;机场流量消耗快原因;倍率流量计算公式",P1,low,"FAQ 与问答帖为主，解释双向流量计费（上行+下行）与倍率乘数逻辑",seed_matrix,unknown,2026-12-06,planned
+机场倍率是什么,问题解决词,informational,https://tizihelp.top/faq/,"节点0.5倍和2倍什么意思;专线高倍率流量计算;低倍率节点",P1,low,"新手高频术语词，用具体 1GB 消耗示例解释倍率最易理解",seed_matrix,unknown,2026-12-06,planned
+客户端兼容性问题,问题解决词,troubleshooting,https://tizihelp.top/clients/clash-for-windows/,"旧版Clash不支持VLESS;Hysteria2节点不显示;客户端协议不兼容",P1,low,"原版 Clash 归档后高频出现，引导升级至 Mihomo 或 sing-box 内核可根治",seed_matrix,unknown,2026-12-06,planned
+系统时间不同步导致节点连不上,问题解决词,troubleshooting,https://tizihelp.top/help/connection/,"VMess时间误差;电脑时间不准梯子无法连接;NTP校时",P1,low,"经典排障长尾词，VMess/TLS 对本地时钟偏差敏感（通常需控制在 60 秒内）",seed_matrix,unknown,2026-12-06,planned
+关闭梯子后无法上网怎么办,问题解决词,troubleshooting,https://tizihelp.top/help/system-proxy/,"退出Clash后浏览器断网;清除Windows代理服务器设置;PAC残留",P1,medium,"Bing 搜索量稳定的高频求助词，给出 Windows/macOS 快速复位步骤即可秒解",seed_matrix,unknown,2026-12-06,planned
+浏览器安全DNS与代理冲突,问题解决词,troubleshooting,https://tizihelp.top/help/dns/,"Chrome关闭DoH;Edge安全DNS导致分流失效;FakeIP与DoH冲突",P1,low,"技术排障博客为主，很多用户不知道浏览器内置 DoH 会绕过客户端 DNS 分流",seed_matrix,unknown,2026-12-06,planned
+机场节点测速正常但看视频卡顿,问题解决词,troubleshooting,https://tizihelp.top/help/latency/,"延迟低但速度慢;单线程与多线程测速区别;YouTube缓冲慢",P1,low,"论坛高频反馈，涉及单线程带宽、TCP 丢包重传、运营商 UDP QoS 与本地解码",seed_matrix,unknown,2026-12-06,planned
+Clash端口被占用怎么解决,问题解决词,troubleshooting,https://tizihelp.top/help/system-proxy/,"7890端口冲突;Clash Verge修改混合端口;多代理软件同时运行冲突",P2,low,"开发者与多工具用户常见问题，排查同时开启两个代理软件或杀软占用",seed_matrix,unknown,2026-12-06,planned
+V2RayN真连接测试返回-1,问题解决词,troubleshooting,https://tizihelp.top/help/connection/,"V2RayN测速全是-1;V2RayN核心未启动;V2RayN系统时间错误",P1,medium,"Windows V2RayN 用户高频排障词，涵盖内核缺失、时间误差与防火墙拦截",seed_matrix,unknown,2026-12-06,planned
+开启代理后国内网站变慢,问题解决词,troubleshooting,https://tizihelp.top/help/dns/,"分流规则未生效;全局模式导致国内App卡顿;GeoSite和GeoIP更新",P1,low,"新手高频体验问题，排查是否误开 Global 模式或分流规则数据库过旧",seed_matrix,unknown,2026-12-06,planned
+机场订阅重置后怎么办,问题解决词,troubleshooting,https://tizihelp.top/help/subscription/,"重置订阅链接;旧订阅失效403;重新导入机场订阅",P2,low,"机场工单常见问题，解释订阅 Token 变更后需删除旧配置并重新导入",seed_matrix,unknown,2026-12-06,planned
+ChatGPT机场,AI与流媒体词,commercial,https://tizihelp.top/guides/ai-streaming-network/,"支持ChatGPT的机场;OpenAI稳定节点;ChatGPT专用机场",P0,high,"Bing/Google 中文高增长词，评测博客与 AI 教程站竞争激烈，用户最怕风控封号与降智",seed_matrix,unknown,2026-12-06,planned
+Claude机场,AI与流媒体词,commercial,https://tizihelp.top/guides/ai-streaming-network/,"支持Claude的机场;Claude防封号节点;Claude干净IP",P0,high,"开发者与 AI 重度用户高频搜索，Claude 对 IP 纯净度与地区一致性要求高于普通网站",seed_matrix,unknown,2026-12-06,planned
+Gemini机场,AI与流媒体词,commercial,https://tizihelp.top/guides/ai-streaming-network/,"支持Google Gemini的机场;Gemini不可用地区解决;Gemini日本美国节点",P0,medium,"SERP 以地区限制排障与评测文章为主，需避开不支持地区（如香港）并保持分流一致",seed_matrix,unknown,2026-12-06,planned
+Netflix机场,AI与流媒体词,commercial,https://tizihelp.top/guides/ai-streaming-network/,"解锁奈飞的机场;Netflix原生IP节点;奈飞4K不卡机场",P0,high,"经典商业词，评测博客密集，用户关注非自制剧解锁与晚高峰 4K 码率稳定性",seed_matrix,unknown,2026-12-06,planned
+Disney+机场,AI与流媒体词,commercial,https://tizihelp.top/guides/ai-streaming-network/,"解锁迪士尼+的机场;Disney Plus节点要求;流媒体解锁机场",P1,medium,"流媒体解锁评测文常见，Disney+ 对数据中心 IP 封锁较严",seed_matrix,unknown,2026-12-06,planned
+AI应用连接问题,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"ChatGPT无法加载;AI客户端不走代理;Claude提示地区不支持",P0,medium,"SERP 多为分散排障帖，系统整理地区白名单、IP 复用风控、TUN 接管与 WebRTC 排查很有价值",seed_matrix,unknown,2026-12-06,planned
+流媒体访问问题,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"奈飞提示正在使用代理;流媒体只看自制剧;DNS解锁原理",P1,medium,"问答与博客教程为主，解释 DNS 解锁与原生落地 IP 的差异能帮助用户定位根因",seed_matrix,unknown,2026-12-06,planned
+ChatGPT提示Access Denied怎么办,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"OpenAI 1020错误;ChatGPT节点被风控;切换纯净节点",P1,medium,"开发者与普通用户高频求助词，多因共享机房 IP 滥用或地区被限制导致",seed_matrix,unknown,2026-12-06,planned
+Claude提示地区不可用怎么解决,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"Claude不支持香港节点;Claude切美国新加坡节点;清理浏览器Cookie",P1,medium,"问答社区与博客常见，需配合切换支持地区节点、清理站点缓存与关闭分流冲突",seed_matrix,unknown,2026-12-06,planned
+Gemini提示所在国家不支持,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"Gemini香港不可用;Google账号关联地区;Gemini分流规则",P1,medium,"高频排障长尾词，Google 同时检查出口 IP、DNS 归属与账号地区设置",seed_matrix,unknown,2026-12-06,planned
+AI桌面客户端不走系统代理怎么办,AI与流媒体词,troubleshooting,https://tizihelp.top/help/tun/,"Cursor不走代理;ChatGPT桌面版无法连接;Claude Desktop代理设置",P1,medium,"AI 编程工具与桌面应用普及后的高频新痛点，开启 TUN 模式是通用解法",seed_matrix,unknown,2026-12-06,planned
+Netflix提示您似乎正在使用VPN或代理,AI与流媒体词,troubleshooting,https://tizihelp.top/guides/ai-streaming-network/,"奈飞风控排查;Netflix切换解锁节点;关闭IPv6泄露",P1,medium,"流媒体排障高频词，涉及落地 IP 被拉黑、IPv6 泄漏或客户端未正确代理全部域名",seed_matrix,unknown,2026-12-06,planned
+YouTube 4K卡顿选什么节点,AI与流媒体词,informational,https://tizihelp.top/help/latency/,"看YouTube不卡的机场;视频缓冲慢优化;单线程速度要求",P1,low,"评测与优化帖常见，4K60 约需稳定 40-60Mbps 单线程吞吐与低丢包",seed_matrix,unknown,2026-12-06,planned
+Spotify跨区与节点要求,AI与流媒体词,informational,https://tizihelp.top/guides/ai-streaming-network/,"Spotify节点地区;Spotify锁区14天规则",P2,low,"流媒体科普博客常见，只需登录验证时匹配账号所在区节点即可",seed_matrix,unknown,2026-12-06,planned
+AI工具分流规则怎么配,AI与流媒体词,informational,https://tizihelp.top/guides/ai-streaming-network/,"Clash AI分组分流;固定OpenAI和Claude出口地区;避免频繁跳IP",P1,medium,"进阶用户高频需求，为 AI 域名单独建立策略组并固定单一纯净落地可显著降低风控",seed_matrix,unknown,2026-12-06,planned
+流媒体DNS解锁和原生IP区别,AI与流媒体词,informational,https://tizihelp.top/ip/native/,"机场DNS解锁是什么;DNS解锁稳定吗;原生IP落地优势",P2,low,"技术科普博客为主，清晰解释两种解锁机制的成本、延迟与稳定性权衡",seed_matrix,unknown,2026-12-06,planned

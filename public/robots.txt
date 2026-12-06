@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tizihelp.top/sitemap-index.xml
+Host: https://tizihelp.top

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllDocs } from '@utils/content';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const allDocs = await getAllDocs();
+const guideDocs = allDocs.filter((d) =>
+  ['guides', 'platform', 'subscription'].includes(d.data.section)
+);
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '使用教程与专题', url: '/guides/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: '使用教程与场景专题汇总',
+    description: '汇总全平台客户端配置、订阅教程、AI 工具（ChatGPT/Claude/Gemini）与流媒体访问指南。',
+    url: '/guides/',
+    items: guideDocs.map((d) => ({ name: d.data.title, url: d.data.targetUrl })),
+  }),
+];
+---
+
+<BaseLayout
+  title="使用教程与场景专题：AI 工具、流媒体与多平台指南｜TiziHelp"
+  description="汇总 Windows、Mac、Android、iOS、Linux 客户端教程，以及 ChatGPT、Claude、Gemini、Netflix、Disney+ 访问与流量倍率指南。"
+  canonicalPath="/guides/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">使用教程与专题</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">GUIDES &amp; SCENARIOS</p>
+      <h1 class="type-h1">使用教程与场景专题汇总</h1>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <ul class="manual-list">
+        {guideDocs.map((doc) => (
+          <li class="manual-row">
+            <span class="manual-code">{doc.data.manualCode}</span>
+            <div>
+              <a href={doc.data.targetUrl} style="font-weight:700;font-size:1.05rem;display:inline-block;">
+                {doc.data.title}
+              </a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">{doc.data.description}</p>
+            </div>
+            <span class="tag">{doc.data.categoryLabel}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

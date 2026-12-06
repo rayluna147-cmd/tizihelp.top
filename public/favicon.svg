@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="TiziHelp 梯子帮助 Logo">
+  <rect x="4" y="4" width="56" height="56" rx="2" fill="#181A1B"/>
+  <rect x="10" y="10" width="44" height="44" stroke="#777D80" stroke-width="1.5"/>
+  <rect x="16" y="18" width="32" height="5" fill="#F4F5F5"/>
+  <rect x="29.5" y="23" width="5" height="25" fill="#F4F5F5"/>
+  <rect x="16" y="30" width="8" height="3.5" fill="#D9DDDF"/>
+  <rect x="16" y="38" width="8" height="3.5" fill="#777D80"/>
+  <rect x="40" y="40" width="8" height="8" fill="#F4F5F5"/>
+</svg>

@@ -1,0 +1,39 @@
+---
+import DocumentLayout from '@layouts/DocumentLayout.astro';
+import type { AnyDoc } from '@utils/content';
+import type { BreadcrumbEntry } from '@utils/schema';
+
+interface Props {
+  doc: AnyDoc;
+  breadcrumbs: BreadcrumbEntry[];
+  htmlTitle?: string;
+}
+
+const { doc, breadcrumbs, htmlTitle } = Astro.props;
+const { Content, headings } = await doc.render();
+---
+
+<DocumentLayout
+  title={doc.data.title}
+  htmlTitle={htmlTitle}
+  description={doc.data.description}
+  canonicalPath={doc.data.targetUrl}
+  manualCode={doc.data.manualCode}
+  categoryLabel={doc.data.categoryLabel}
+  contentType={doc.data.contentType}
+  directAnswer={doc.data.directAnswer}
+  publishedAt={doc.data.publishedAt}
+  updatedAt={doc.data.updatedAt}
+  readingTime={doc.data.readingTime}
+  keywords={doc.data.keywords}
+  schemaType={doc.data.schemaType}
+  breadcrumbs={breadcrumbs}
+  headings={headings}
+  faqs={doc.data.faqs}
+  sources={doc.data.sources}
+  relatedUrls={doc.data.relatedUrls}
+  prevUrl={doc.data.prevUrl}
+  nextUrl={doc.data.nextUrl}
+>
+  <Content />
+</DocumentLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllDocs } from '@utils/content';
+import { buildBreadcrumbSchema } from '@utils/schema';
+
+const allDocs = await getAllDocs();
+const groupedFaqs = allDocs
+  .filter((d) => d.data.faqs && d.data.faqs.length > 0)
+  .slice(0, 14)
+  .map((d) => ({
+    title: d.data.title,
+    url: d.data.targetUrl,
+    code: d.data.manualCode,
+    faqs: d.data.faqs.slice(0, 2),
+  }));
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '常见问题 FAQ', url: '/faq/' },
+];
+---
+
+<BaseLayout
+  title="新手常见问题 FAQ：梯子选购、订阅导入与网络排障问答｜TiziHelp"
+  description="汇总 TiziHelp 梯子帮助中心高频问答，覆盖 2026 机场与梯子选择、Clash/小火箭订阅导入、节点超时、DNS 与 TUN 模式疑难解答。"
+  canonicalPath="/faq/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">常见问题 FAQ</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">FREQUENTLY ASKED QUESTIONS</p>
+      <h1 class="type-h1">新手常见问题与速查问答</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:68ch;">
+        自动汇总自各专题手册的核心问答。点击对应专题标题可进入完整图文步骤与技术说明。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container" style="display:flex;flex-direction:column;gap:2.5rem;">
+      {groupedFaqs.map((group) => (
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:0.75rem;">
+            <h2 class="type-h3">
+              <span class="manual-code" style="margin-right:0.5rem;">{group.code}</span>
+              <a href={group.url} style="text-decoration:underline;">{group.title}</a>
+            </h2>
+            <a href={group.url} class="type-meta">阅读全文 →</a>
+          </div>
+          <div class="faq-list">
+            {group.faqs.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <div class="faq-answer">{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

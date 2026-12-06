@@ -1,0 +1,12 @@
+# 301 Redirects for Cloudflare Pages (common aliases & legacy paths)
+/index.html / 301
+/airports/ /airport/ 301
+/airport-recommend/ /airport/recommend/ 301
+/airport/how-to-choose/ /airport/selection-guide/ 301
+/client/ /clients/ 301
+/tutorial/ /subscription/ 301
+/troubleshoot/ /help/ 301
+/docs/ /knowledge/ 301
+/liunx/ /platform/linux/ 301
+/platform/liunx/ /platform/linux/ 301
+/platform/macos/ /platform/mac/ 301

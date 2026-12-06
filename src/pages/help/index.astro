@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { HELP_DIAGNOSTICS } from '@data/help/index';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '问题诊断', url: '/help/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    title: '网络故障诊断知识库',
+    description: '按症状快速排查机场订阅更新失败、节点连接失败、节点全部超时、延迟过高、DNS/FakeIP 异常、系统代理与 TUN 模式问题。',
+    url: '/help/',
+    items: HELP_DIAGNOSTICS.map((h) => ({ name: h.title, url: h.url })),
+  }),
+];
+---
+
+<BaseLayout
+  title="网络故障诊断中心：订阅失败、节点超时与 DNS 异常排查｜TiziHelp"
+  description="TiziHelp 网络故障诊断知识库，覆盖订阅导入失败、节点连接失败、Timeout 超时、高延迟、DNS 污染、FakeIP 冲突、系统代理与 TUN 模式修复指南。"
+  canonicalPath="/help/"
+  schemas={schemas}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">问题诊断</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">SECTION 04 // DIAGNOSTIC MANUAL</p>
+      <h1 class="type-h1">网络故障诊断中心</h1>
+      <p class="type-caption" style="margin:0.75rem 0 0;max-width:68ch;">
+        根据你当前遇到的具体现象选择排查入口。所有诊断均提供按发生概率排序的检查清单与恢复验证方式。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container">
+      <ul class="manual-list">
+        {HELP_DIAGNOSTICS.map((item) => (
+          <li class="manual-row">
+            <span class="manual-code">{item.code}</span>
+            <div>
+              <a href={item.url} style="font-weight:700;font-size:1.05rem;display:inline-block;">
+                {item.symptom} — {item.title}
+              </a>
+              <p class="type-caption" style="margin:0.25rem 0 0;">快速排查要点：{item.quickCheck}</p>
+            </div>
+            <a href={item.url} class="btn btn--outline btn--sm">进入排查 →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import DocRenderer from '@components/DocRenderer.astro';
+import { getAllDocs, type AnyDoc } from '@utils/content';
+import { getSeoHtmlTitle } from '@utils/seo-titles';
+
+export async function getStaticPaths() {
+  const docs = await getAllDocs();
+  return docs
+    .filter((d) => d.data.targetUrl.startsWith('/clients/'))
+    .map((doc) => ({
+      params: { slug: doc.data.targetUrl.replace(/^\/clients\//, '').replace(/\/$/, '') },
+      props: { doc },
+    }));
+}
+
+interface Props {
+  doc: AnyDoc;
+}
+
+const { doc } = Astro.props;
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+  { name: doc.data.title, url: doc.data.targetUrl },
+];
+---
+
+<DocRenderer
+  doc={doc}
+  breadcrumbs={breadcrumbs}
+  htmlTitle={getSeoHtmlTitle(doc.data.targetUrl, doc.data.title)}
+/>

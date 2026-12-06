@@ -1,0 +1,227 @@
+---
+import { ALL_BRANDS, getBrandFilterOptions } from '@data/brands/index';
+
+const filters = getBrandFilterOptions();
+const statusLabels: Record<string, string> = {
+  verified: '已完成核验',
+  partially_verified: '资料已登记',
+  pending_verification: '待核实（未入榜）',
+};
+---
+
+<div class="brand-db-shell" data-brand-db>
+  <div class="brand-controls">
+    <div class="control-group">
+      <label for="brand-search" class="type-meta">关键词筛选</label>
+      <input
+        id="brand-search"
+        type="search"
+        placeholder="输入品牌名、优惠码、套餐或线路..."
+        data-filter-query
+      />
+    </div>
+
+    <div class="control-group">
+      <label for="brand-route" class="type-meta">线路类型</label>
+      <select id="brand-route" data-filter-route>
+        <option value="">全部线路</option>
+        {filters.routes.map((r) => (
+          <option value={r}>{r}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="brand-protocol" class="type-meta">支持协议</label>
+      <select id="brand-protocol" data-filter-protocol>
+        <option value="">全部协议</option>
+        {filters.protocols.map((p) => (
+          <option value={p}>{p}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="brand-status" class="type-meta">排序与状态</label>
+      <select id="brand-status" data-filter-status>
+        <option value="">全部已收录品牌（按推荐排名）</option>
+        <option value="partially_verified">已登记官方价目与优惠码</option>
+        <option value="verified">已完成全周期核验</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="brand-summary-bar">
+    <span class="type-meta" data-brand-count>
+      当前显示 {ALL_BRANDS.length} / {ALL_BRANDS.length} 家品牌（动态读取自 src/data/brands/records/，按推荐排名 #1–#{ALL_BRANDS.length} 排列）
+    </span>
+    <span class="type-caption" style="font-size:0.8rem;">
+      所有价格均为打折前标价；跳转链接含推广关系（已标注 sponsored），结账输入优惠码可享折扣。
+    </span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tech-table">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>品牌与推荐理由</th>
+          <th>主推套餐 / 起步价（折前）</th>
+          <th>专属优惠码</th>
+          <th>操作与评测</th>
+        </tr>
+      </thead>
+      <tbody data-brand-rows>
+        {ALL_BRANDS.map((b) => (
+          <tr
+            data-brand-row
+            data-search={`${b.brandName} ${b.aliases.join(' ')} ${b.couponCode} ${b.featuredPlan} ${b.routes.join(' ')} ${b.protocols.join(' ')}`.toLowerCase()}
+            data-routes={b.routes.join('|')}
+            data-protocols={b.protocols.join('|')}
+            data-status={b.verificationStatus}
+          >
+            <td>
+              <span class="tag tag--solid">NO.0{b.rank}</span>
+            </td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <a href={`/brands/${b.slug}/`} style="font-weight:700;font-size:1.02rem;text-decoration:underline;text-underline-offset:3px;">
+                  {b.brandName}
+                </a>
+                <span class="tag">{statusLabels[b.verificationStatus] || b.verificationStatus}</span>
+              </div>
+              <div class="type-caption" style="font-size:0.82rem;margin-top:0.25rem;max-width:44ch;">
+                {b.rankingReason}
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:600;">{b.featuredPlan}</div>
+              <div class="type-caption" style="font-size:0.8rem;margin-top:0.2rem;">
+                月付：{b.monthlyPrice}
+              </div>
+            </td>
+            <td>
+              <code style="font-size:0.9rem;font-weight:700;padding:0.2rem 0.45rem;border:1px solid var(--border-strong);background:var(--bg-primary);">{b.couponCode}</code>
+            </td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                {b.affiliateUrl && (
+                  <a
+                    href={b.affiliateUrl}
+                    class="btn btn--sm"
+                    rel="sponsored noopener noreferrer"
+                    target="_blank"
+                  >
+                    官网直达 →
+                  </a>
+                )}
+                <a href={b.reviewUrl} class="btn btn--outline btn--sm">深度测评</a>
+                <a href={`/brands/${b.slug}/`} class="btn btn--outline btn--sm">套餐明细</a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .brand-controls {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 0.85rem;
+    padding: 1.15rem;
+    border: 1px solid var(--border-strong);
+    border-bottom: none;
+    background-color: var(--bg-surface);
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .control-group input,
+  .control-group select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--ink-primary);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xs);
+  }
+
+  .brand-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-bottom: none;
+  }
+
+  @media (max-width: 860px) {
+    .brand-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .brand-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-brand-db]').forEach((root) => {
+      const qInput = root.querySelector('[data-filter-query]');
+      const rSelect = root.querySelector('[data-filter-route]');
+      const pSelect = root.querySelector('[data-filter-protocol]');
+      const sSelect = root.querySelector('[data-filter-status]');
+      const rows = Array.from(root.querySelectorAll('[data-brand-row]'));
+      const countEl = root.querySelector('[data-brand-count]');
+
+      const apply = () => {
+        const q = (qInput?.value || '').trim().toLowerCase();
+        const route = rSelect?.value || '';
+        const protocol = pSelect?.value || '';
+        const status = sSelect?.value || '';
+        let visible = 0;
+
+        rows.forEach((row) => {
+          const text = row.getAttribute('data-search') || '';
+          const rList = (row.getAttribute('data-routes') || '').split('|');
+          const pList = (row.getAttribute('data-protocols') || '').split('|');
+          const st = row.getAttribute('data-status') || '';
+
+          const ok =
+            (!q || text.includes(q)) &&
+            (!route || rList.includes(route)) &&
+            (!protocol || pList.includes(protocol)) &&
+            (!status || st === status);
+
+          row.style.display = ok ? '' : 'none';
+          if (ok) visible++;
+        });
+
+        if (countEl) {
+          countEl.textContent = `当前显示 ${visible} / ${rows.length} 家品牌（动态读取自 src/data/brands/records/）`;
+        }
+      };
+
+      [qInput, rSelect, pSelect, sSelect].forEach((el) => {
+        el?.addEventListener('input', apply);
+        el?.addEventListener('change', apply);
+      });
+    });
+  })();
+</script>

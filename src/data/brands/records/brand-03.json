@@ -1,0 +1,100 @@
+{
+  "brandId": "TH-BRAND-03",
+  "rank": 3,
+  "brandName": "快狸",
+  "slug": "kuaili",
+  "aliases": ["快狸机场", "KL"],
+  "couponCode": "kl888",
+  "featuredPlan": "灵狸套餐：35元/月（250G） / 基础15元50G",
+  "rankingReason": "低门槛月付 + 中档大流量排第三：基础月付仅 15元/50G，中档“灵狸”35元即可拿到 250G，对不想一次性年付、但每月用量在 150G～250G 的用户非常实用，优惠码 kl888。",
+  "reviewUrl": "/reviews/kuaili/",
+  "description": "快狸位列 TiziHelp 2026 推荐榜第 3 位，月付起步仅 15元/50G，灵狸中档 35元/250G 性价比亮眼，向上覆盖至天狸 180元/1T，优惠码 kl888。",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "monthlyPriceCny": 15,
+      "annualPriceCny": null,
+      "trafficGb": 50,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 15元/月 50G，超低月付试错门槛"
+    },
+    {
+      "name": "小狸",
+      "monthlyPriceCny": 22,
+      "annualPriceCny": null,
+      "trafficGb": 100,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 22元/月 100G，常规个人日常档"
+    },
+    {
+      "name": "灵狸",
+      "monthlyPriceCny": 35,
+      "annualPriceCny": null,
+      "trafficGb": 250,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 35元/月 250G，快狸最具性价比的中档主力套餐"
+    },
+    {
+      "name": "夜狸",
+      "monthlyPriceCny": 95,
+      "annualPriceCny": null,
+      "trafficGb": 500,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 95元/月 500G，适合重度视频与多设备使用"
+    },
+    {
+      "name": "天狸",
+      "monthlyPriceCny": 180,
+      "annualPriceCny": null,
+      "trafficGb": 1024,
+      "trafficCycle": "按月重置",
+      "deviceLimit": "以官网实时条款为准",
+      "speedLimit": "以官网实时条款为准",
+      "note": "打折前 180元/月 1T，重度高流量需求档位"
+    }
+  ],
+  "monthlyPrice": "15元/月起（基础50G）",
+  "annualPrice": "以官网周期折扣为准",
+  "traffic": "50G/月 ～ 1T/月",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP中转", "中转线路"],
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": "以官网实时节点标注为准",
+  "aiCompatibility": "支持常规 AI 工具分流接入",
+  "performance": {
+    "stabilityNote": "月付起步低、灵狸 250G 中档划算，适合灵活月付用户",
+    "peakHourNote": "建议先购基础 15元档或灵狸档实测晚高峰速度",
+    "lastTestDate": "2026-12-06（资料登记）"
+  },
+  "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "officialWebsite": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "isSponsored": true,
+  "editorialRankEligible": true,
+  "sourceRecords": [
+    {
+      "label": "站长提供快狸官方推广链接、优惠码 kl888 与完整月付价目",
+      "type": "用户提供资料",
+      "date": "2026-12-06",
+      "note": "含基础15元/50G、小狸22元/100G、灵狸35元/250G、夜狸95元/500G、天狸180元/1T。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-06",
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "summary": "录入快狸完整套餐、优惠码 kl888 与推广链接，排定为 TiziHelp 推荐榜第 3 位。"
+    }
+  ]
+}

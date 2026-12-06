@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)｜TiziHelp"
+  description="你访问的 TiziHelp 页面不存在或已迁移，请返回首页或使用全站搜索查找对应教程。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="section section--surface" style="border-bottom:none;padding-block:5rem;">
+    <div class="container" style="max-width:720px;">
+      <span class="tag tag--solid">ERROR 404</span>
+      <h1 class="type-h1" style="margin-top:0.85rem;">未找到该帮助页面</h1>
+      <p class="type-caption" style="margin:0.85rem 0 1.75rem;">
+        你访问的路径可能已调整或输入有误。你可以直接返回 2026 机场推荐首页、进入 2026 梯子推荐专题，或使用全站检索查找目标内容。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/" class="btn">返回首页</a>
+        <a href="/ladder/recommend/" class="btn btn--outline">2026 梯子推荐</a>
+        <a href="/search/" class="btn btn--outline">全站搜索</a>
+        <a href="/help/" class="btn btn--outline">故障诊断中心</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

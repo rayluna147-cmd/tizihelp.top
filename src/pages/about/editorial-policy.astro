@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '关于本站', url: '/about/' },
+  { name: '编辑原则', url: '/about/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="编辑原则与内容更新机制｜TiziHelp"
+  description="TiziHelp 内容编辑准则：来源分级标注、拒绝虚构实测与伪造排名、区分客观知识与商业披露以及持续纠错机制。"
+  canonicalPath="/about/editorial-policy/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/about/">关于本站</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">编辑原则</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">EDITORIAL POLICY</p>
+      <h1 class="type-h1">编辑原则与内容更新机制</h1>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container prose">
+      <h2>1. 信息来源六级分类</h2>
+      <p>本站每篇教程、百科与品牌档案均严格区分信息来源类型，不将未经核实的数据伪装成实测结论：</p>
+      <ul>
+        <li><strong>官方资料</strong>：来自软件开源仓库、协议 RFC、官方文档或服务商公开条款。</li>
+        <li><strong>用户提供资料</strong>：由站长或读者提交且注明提供方与日期的资料。</li>
+        <li><strong>本站独立测试</strong>：完成实际环境验证并保留时间记录的技术结论。</li>
+        <li><strong>历史测试资料</strong>：过往周期记录，用于趋势参考并标注日期。</li>
+        <li><strong>第三方资料</strong>：公开社区共识与外部文档引用。</li>
+        <li><strong>待核实信息</strong>：尚未完成独立核验的条目，明确标记且不进入公开推荐榜单。</li>
+      </ul>
+      <h2>2. 严禁虚构与夸大</h2>
+      <p>本站不虚构作者资历、不编造测速截图或延迟数值、不承诺搜索引擎排名或 AI 引用率，亦不复制外部博客的模板与榜单排序。</p>
+      <h2>3. 持续更新与版本同步</h2>
+      <p>当客户端内核发生重大变更（如 Clash 原版归档迁移至 Mihomo / Clash Verge Rev，或 sing-box 配置字段调整）时，我们将同步修订对应手册并更新页面时间戳。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,262 @@
+---
+import { PLATFORMS_DATA } from '@data/platforms/index';
+---
+
+<div class="device-selector" data-device-selector>
+  <div class="device-tabs" role="tablist" aria-label="按操作系统筛选帮助">
+    {PLATFORMS_DATA.map((platform, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`device-tab ${idx === 0 ? 'is-active' : ''}`}
+        id={`tab-${platform.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-controls={`panel-${platform.id}`}
+        data-device-tab={platform.id}
+      >
+        <span class="device-tab-code">{platform.code}</span>
+        <span class="device-tab-name">{platform.label}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="device-panels">
+    {PLATFORMS_DATA.map((platform, idx) => (
+      <div
+        role="tabpanel"
+        id={`panel-${platform.id}`}
+        aria-labelledby={`tab-${platform.id}`}
+        class="device-panel"
+        data-device-panel={platform.id}
+        hidden={idx !== 0}
+      >
+        <div class="device-panel-head">
+          <div>
+            <span class="type-meta">{platform.code} // SYSTEM ENVIRONMENT</span>
+            <h3 class="type-h2" style="margin-top:0.25rem;">{platform.label} 客户端与配置方案</h3>
+            <p class="type-caption" style="margin:0.5rem 0 0;max-width:68ch;">{platform.summary}</p>
+          </div>
+          <a href={platform.pageUrl} class="btn btn--outline btn--sm">
+            进入 {platform.label} 专题 →
+          </a>
+        </div>
+
+        <div class="device-panel-grid">
+          <div class="device-col">
+            <h4 class="device-col-title">01 / 推荐客户端</h4>
+            <ul class="device-list">
+              {platform.recommendedClients.map((client) => (
+                <li>
+                  <a href={client.url} class="device-link-row">
+                    <strong>{client.name}</strong>
+                    <span class="device-role">{client.role}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="device-col">
+            <h4 class="device-col-title">02 / 安装与订阅教程</h4>
+            <ul class="device-list">
+              {platform.tutorials.map((tut) => (
+                <li>
+                  <a href={tut.url} class="device-link-simple">
+                    <span>{tut.title}</span>
+                    <span class="type-meta">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="device-col">
+            <h4 class="device-col-title">03 / 高频故障排查</h4>
+            <ul class="device-list">
+              {platform.commonIssues.map((issue) => (
+                <li>
+                  <a href={issue.url} class="device-link-simple">
+                    <span>{issue.title}</span>
+                    <span class="type-meta">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .device-selector {
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .device-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-strong);
+    background-color: var(--bg-subtle);
+  }
+
+  .device-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 1rem 1.15rem;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-primary);
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink-secondary);
+    transition: background-color var(--duration-fast) var(--ease-manual),
+      color var(--duration-fast) var(--ease-manual);
+  }
+
+  .device-tab:last-child {
+    border-right: none;
+  }
+
+  .device-tab:hover {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .device-tab.is-active {
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+  }
+
+  .device-tab-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    opacity: 0.75;
+  }
+
+  .device-tab-name {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .device-panel {
+    padding: 1.75rem;
+  }
+
+  .device-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .device-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .device-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .device-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .device-link-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-primary);
+    background-color: var(--bg-primary);
+  }
+
+  .device-link-row:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .device-role {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .device-link-simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.885rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .device-link-simple:hover {
+    color: var(--ink-primary);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .device-panel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .device-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .device-tab {
+      border-bottom: 1px solid var(--border-primary);
+      padding: 0.75rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-device-selector]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll('[data-device-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-device-panel]'));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-device-tab');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach((p) => {
+            if (p.getAttribute('data-device-panel') === target) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    });
+  })();
+</script>

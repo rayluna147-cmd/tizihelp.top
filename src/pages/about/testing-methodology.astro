@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/schema';
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '关于本站', url: '/about/' },
+  { name: '评测方法', url: '/about/testing-methodology/' },
+];
+---
+
+<BaseLayout
+  title="梯子评测方法与品牌入库核验标准｜TiziHelp"
+  description="公开 TiziHelp 对机场品牌的六维评估框架、多时段连通性核验门槛，以及未核验品牌不进入公开排行榜的透明机制。"
+  canonicalPath="/about/testing-methodology/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section section--surface" style="padding-block:2.5rem 2rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">帮助首页</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/about/">关于本站</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">评测方法</span>
+      </nav>
+      <p class="type-meta" style="margin-bottom:0.35rem;">TESTING METHODOLOGY</p>
+      <h1 class="type-h1">评测方法与品牌入库核验标准</h1>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;">
+    <div class="container prose">
+      <h2>未核验品牌不入榜原则</h2>
+      <p>
+        在 TiziHelp 品牌数据库（<a href="/brands/">/brands/</a>）中，任何品牌在完成官方套餐核查、订阅格式兼容验证与基础连通性记录前，均标记为<code>pending_verification</code>（待核实），不会进入任何公开排行榜或星级评分。
+      </p>
+      <h2>六维评估框架</h2>
+      <ol>
+        <li><strong>线路架构透明度</strong>：核实直连、BGP 中转与 IPLC/IEPL 专线标注是否与实际路由一致。</li>
+        <li><strong>晚高峰稳定性</strong>：重点关注 20:00–23:30 丢包率、重连频率与多运营商表现。</li>
+        <li><strong>计费与倍率透明度</strong>：明确月付门槛、流量重置规则、并发设备数与高倍率节点说明。</li>
+        <li><strong>协议与客户端兼容</strong>：验证是否规范支持 Mihomo/Clash Verge、Shadowrocket、V2RayN、v2rayNG 与 sing-box。</li>
+        <li><strong>落地 IP 与场景适配</strong>：区分机房 IP、原生 IP 与住宅 IP 在 AI 工具与流媒体场景的可用性。</li>
+        <li><strong>售后与运维响应</strong>：观察节点维护公告透明度、工单响应与订阅容灾能力。</li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

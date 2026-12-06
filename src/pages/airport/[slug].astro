@@ -1,0 +1,61 @@
+---
+import DocRenderer from '@components/DocRenderer.astro';
+import { getAllDocs, type AnyDoc } from '@utils/content';
+import { getSeoHtmlTitle } from '@utils/seo-titles';
+
+export async function getStaticPaths() {
+  const docs = await getAllDocs();
+  const airportDocs = docs.filter((d) => d.data.targetUrl.startsWith('/airport/'));
+
+  const paths = airportDocs.map((doc) => {
+    const slug = doc.data.targetUrl.replace(/^\/airport\//, '').replace(/\/$/, '');
+    return {
+      params: { slug },
+      props: { doc, canonicalOverride: doc.data.targetUrl },
+    };
+  });
+
+  // Also expose /airport/selection-guide/ mapped to airport-how-to-choose if not already present
+  const hasSelectionGuide = paths.some((p) => p.params.slug === 'selection-guide');
+  const howToChoose = airportDocs.find((d) => d.data.targetUrl === '/airport/how-to-choose/');
+  if (!hasSelectionGuide && howToChoose) {
+    paths.push({
+      params: { slug: 'selection-guide' },
+      props: { doc: howToChoose, canonicalOverride: '/airport/selection-guide/' },
+    });
+  }
+
+  return paths;
+}
+
+interface Props {
+  doc: AnyDoc;
+  canonicalOverride: string;
+}
+
+const { doc, canonicalOverride } = Astro.props;
+const adjustedDoc =
+  canonicalOverride !== doc.data.targetUrl
+    ? ({
+        ...doc,
+        data: {
+          ...doc.data,
+          targetUrl: canonicalOverride,
+          description:
+            '2026 机场选择指南专题，系统拆解购买前检查清单、线路架构辨别、套餐计费陷阱与新手月付试错步骤，帮助你理性选择稳定合适的网络服务。',
+        },
+      } as AnyDoc)
+    : doc;
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '机场指南', url: '/airport/' },
+  { name: adjustedDoc.data.title, url: canonicalOverride },
+];
+---
+
+<DocRenderer
+  doc={adjustedDoc}
+  breadcrumbs={breadcrumbs}
+  htmlTitle={getSeoHtmlTitle(canonicalOverride, adjustedDoc.data.title)}
+/>

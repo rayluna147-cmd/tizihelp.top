@@ -1,0 +1,22 @@
+---
+import DocRenderer from '@components/DocRenderer.astro';
+import { getDocByTargetUrl } from '@utils/content';
+import { getSeoHtmlTitle } from '@utils/seo-titles';
+
+const doc = await getDocByTargetUrl('/ladder/recommend/');
+if (!doc) {
+  throw new Error('Missing content entry for /ladder/recommend/');
+}
+
+const breadcrumbs = [
+  { name: '帮助首页', url: '/' },
+  { name: '机场指南', url: '/airport/' },
+  { name: '2026 梯子推荐', url: '/ladder/recommend/' },
+];
+---
+
+<DocRenderer
+  doc={doc}
+  breadcrumbs={breadcrumbs}
+  htmlTitle={getSeoHtmlTitle('/ladder/recommend/', doc.data.title)}
+/>
