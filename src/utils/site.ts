@@ -7,7 +7,7 @@ export const SITE = {
   descriptionDefault:
     '2026梯子推荐指南，实测整理光年梯、极连云、快狸、速界、边缘节点、可信云等六家梯子套餐价格、优惠码、线路类型与多端客户端教程，帮你选到稳定好用的网络梯子。',
   lang: 'zh-CN',
-  updatedDate: '2026-12-06',
+  updatedDate: '2026-12-07',
 } as const;
 
 export interface NavItem {
